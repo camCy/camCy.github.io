@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Hero from "../../components/Hero.astro";
+import ProsavisExplorer from "../../components/ProsavisExplorer";
+import MibInteractiveDemo from "../../components/MibInteractiveDemo";
+import ProjectsSection from "../../components/ProjectsSection.astro";
+import ExperienceSection from "../../components/ExperienceSection.astro";
+import ContactFooter from "../../components/ContactFooter.astro";
+import { PORTFOLIO } from "../../data/portfolio";
+
+const content = PORTFOLIO.es;
+---
+
+<BaseLayout content={content}>
+  <Navbar content={content} />
+  <main id="main-content">
+    <Hero content={content} />
+    <ProsavisExplorer client:visible content={content.prosavis} />
+    <MibInteractiveDemo client:visible content={content.mib} locale="es" />
+    <ProjectsSection content={content} />
+    <ExperienceSection content={content} />
+  </main>
+  <ContactFooter content={content} />
+</BaseLayout>

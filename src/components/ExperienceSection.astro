@@ -1,0 +1,148 @@
+---
+import type { PortfolioContent } from "../data/portfolio";
+
+interface Props {
+  content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+const { experienceSection } = content;
+---
+
+<section
+  id="experience"
+  aria-labelledby="experience-heading"
+  class="border-b py-16 sm:py-20"
+  style="border-color: var(--border-hairline);"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <p class="font-mono-tech text-xs font-semibold uppercase tracking-widest" style="color: var(--accent-signal);">
+      {experienceSection.eyebrow}
+    </p>
+    <h2 id="experience-heading" class="font-display mt-2 text-3xl font-bold sm:text-4xl" style="color: var(--ink-primary);">
+      {experienceSection.title}
+    </h2>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-12">
+      <!-- Experience Timeline -->
+      <div class="space-y-5 lg:col-span-7">
+        {
+          experienceSection.items.map((job) => (
+            <article class="surface-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h3 class="font-display text-lg font-bold" style="color: var(--ink-primary);">
+                    {job.role}
+                  </h3>
+                  <p class="text-sm font-semibold" style="color: var(--brand-navy);">
+                    {job.company} <span class="font-normal" style="color: var(--ink-muted);">· {job.location}</span>
+                  </p>
+                </div>
+                <time
+                  datetime={job.startDate}
+                  class="font-mono-tech rounded-md px-2.5 py-1 text-xs font-medium"
+                  style="background-color: var(--bg-subtle); color: var(--ink-secondary);"
+                >
+                  {job.period}
+                </time>
+              </div>
+
+              <ul class="mt-4 space-y-2 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+                {job.bullets.map((b) => (
+                  <li class="flex gap-2">
+                    <span style="color: var(--accent-signal);" aria-hidden="true">▸</span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <ul class="mt-4 flex flex-wrap gap-1.5">
+                {job.stack.map((tech) => (
+                  <li
+                    class="font-mono-tech rounded-md px-2 py-0.5 text-[11px] font-medium"
+                    style="background-color: var(--accent-soft); color: var(--brand-navy);"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <!-- Education, Certifications, Skills & Languages -->
+      <div class="space-y-5 lg:col-span-5">
+        <article class="surface-card rounded-2xl p-6">
+          <h3 class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-signal);">
+            {experienceSection.educationTitle}
+          </h3>
+          <p class="font-display mt-2 text-lg font-bold" style="color: var(--ink-primary);">
+            {experienceSection.education.degree}
+          </p>
+          <p class="text-sm font-medium" style="color: var(--brand-navy);">
+            {experienceSection.education.institution}
+          </p>
+          <p class="font-mono-tech mt-1 text-xs" style="color: var(--ink-muted);">
+            {experienceSection.education.period} · {experienceSection.education.location}
+          </p>
+          <ul class="mt-3 space-y-1.5 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+            {
+              experienceSection.education.highlights.map((h) => (
+                <li class="flex gap-2">
+                  <span style="color: var(--accent-signal);" aria-hidden="true">▸</span>
+                  <span>{h}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </article>
+
+        <article class="surface-card rounded-2xl p-6">
+          <h3 class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-signal);">
+            {experienceSection.skillsTitle}
+          </h3>
+          <div class="mt-3 space-y-3">
+            {
+              experienceSection.skills.map((group) => (
+                <div>
+                  <div class="text-xs font-semibold" style="color: var(--ink-primary);">
+                    {group.category}
+                  </div>
+                  <p class="font-mono-tech mt-0.5 text-xs leading-relaxed" style="color: var(--ink-secondary);">
+                    {group.items.join(" · ")}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </article>
+
+        <article class="surface-card rounded-2xl p-6">
+          <h3 class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-signal);">
+            {experienceSection.certificationsTitle}
+          </h3>
+          <ul class="mt-3 space-y-1.5 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+            {
+              experienceSection.certifications.map((cert) => (
+                <li class="flex gap-2">
+                  <span style="color: var(--accent-signal);" aria-hidden="true">▸</span>
+                  <span>{cert}</span>
+                </li>
+              ))
+            }
+          </ul>
+
+          <div class="mt-4 border-t pt-4" style="border-color: var(--border-hairline);">
+            <h4 class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-signal);">
+              {experienceSection.languagesTitle}
+            </h4>
+            <p class="mt-1.5 text-sm font-medium" style="color: var(--ink-primary);">
+              {experienceSection.languages.join(" · ")}
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

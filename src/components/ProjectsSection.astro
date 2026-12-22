@@ -1,0 +1,286 @@
+---
+import type { PortfolioContent } from "../data/portfolio";
+
+interface Props {
+  content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+const { projectsSection } = content;
+const [groqProject, pdmProject, asrProject] = projectsSection.items;
+---
+
+<section
+  id="projects"
+  aria-labelledby="projects-heading"
+  class="border-b py-16 sm:py-20"
+  style="border-color: var(--border-hairline);"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="font-mono-tech text-xs font-semibold uppercase tracking-widest" style="color: var(--accent-signal);">
+        {projectsSection.eyebrow}
+      </p>
+      <h2 id="projects-heading" class="font-display mt-2 text-3xl font-bold sm:text-4xl" style="color: var(--ink-primary);">
+        {projectsSection.title}
+      </h2>
+      <p class="mt-3 text-base leading-relaxed" style="color: var(--ink-secondary);">
+        {projectsSection.subtitle}
+      </p>
+    </div>
+
+    <!-- 3. Groq-Dictation (Full-width featured card with 2 generated WebP captures) -->
+    <article class="surface-card hover-lift mt-10 rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-signal);">
+              {groqProject.category}
+            </span>
+            <span aria-hidden="true" style="color: var(--ink-muted);">·</span>
+            <span class="font-mono-tech text-xs" style="color: var(--ink-muted);">
+              {groqProject.period}
+            </span>
+          </div>
+          <h3 class="font-display mt-1.5 text-2xl font-bold" style="color: var(--ink-primary);">
+            {groqProject.name}
+          </h3>
+        </div>
+        <span
+          class="font-mono-tech rounded-full border px-3 py-1 text-xs font-medium"
+          style="border-color: var(--border-hairline); background-color: var(--bg-subtle); color: var(--ink-secondary);"
+        >
+          {groqProject.visibilityLabel}
+        </span>
+      </div>
+
+      <p class="mt-4 max-w-3xl text-sm leading-relaxed sm:text-base" style="color: var(--ink-secondary);">
+        {groqProject.summary}
+      </p>
+
+      <!-- 2 Generated Showcase Captures (Terminal Glass Overlay + Daylight Expanded Editor) -->
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <figure class="overflow-hidden rounded-xl border" style="border-color: var(--border-hairline); background-color: var(--bg-canvas);">
+          <img
+            src="/images/groq-dictation/overlay-terminal.webp"
+            alt={projectsSection.groqGalleryCaption.terminal}
+            width="960"
+            height="580"
+            loading="lazy"
+            decoding="async"
+            class="block h-auto w-full"
+          />
+          <figcaption class="border-t px-3.5 py-2.5 text-xs" style="border-color: var(--border-hairline); color: var(--ink-muted);">
+            {projectsSection.groqGalleryCaption.terminal}
+          </figcaption>
+        </figure>
+
+        <figure class="overflow-hidden rounded-xl border" style="border-color: var(--border-hairline); background-color: var(--bg-canvas);">
+          <img
+            src="/images/groq-dictation/expanded-daylight.webp"
+            alt={projectsSection.groqGalleryCaption.daylight}
+            width="960"
+            height="580"
+            loading="lazy"
+            decoding="async"
+            class="block h-auto w-full"
+          />
+          <figcaption class="border-t px-3.5 py-2.5 text-xs" style="border-color: var(--border-hairline); color: var(--ink-muted);">
+            {projectsSection.groqGalleryCaption.daylight}
+          </figcaption>
+        </figure>
+      </div>
+
+      <ul class="mt-6 grid gap-2.5 text-sm md:grid-cols-3" style="color: var(--ink-secondary);">
+        {
+          groqProject.engineeringHighlights.map((item) => (
+            <li class="rounded-xl border p-3.5 leading-relaxed" style="border-color: var(--border-hairline); background-color: var(--bg-canvas);">
+              {item}
+            </li>
+          ))
+        }
+      </ul>
+
+      <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Groq-Dictation stack">
+        {
+          groqProject.stack.map((tech) => (
+            <li
+              class="font-mono-tech rounded-md px-2.5 py-1 text-xs font-medium"
+              style="background-color: var(--accent-soft); color: var(--brand-navy);"
+            >
+              {tech}
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+
+    <!-- 4. PdM-Manager & 5. ASR GUI (2-column balanced pair) -->
+    <div class="mt-6 grid gap-6 lg:grid-cols-2">
+      <!-- PdM-Manager -->
+      <article class="surface-card hover-lift flex min-w-0 flex-col justify-between rounded-2xl p-6">
+        <div>
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-signal);">
+                {pdmProject.category} · {pdmProject.period}
+              </span>
+              <h3 class="font-display mt-1 text-xl font-bold" style="color: var(--ink-primary);">
+                {pdmProject.name}
+              </h3>
+            </div>
+            <span
+              class="font-mono-tech rounded-full border px-2.5 py-1 text-[11px] font-medium"
+              style="border-color: var(--border-hairline); background-color: var(--bg-subtle); color: var(--ink-secondary);"
+            >
+              {pdmProject.visibilityLabel}
+            </span>
+          </div>
+
+          <p class="mt-3 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+            {pdmProject.summary}
+          </p>
+
+          <!-- Clean Lightweight Architectural Pipeline Diagram (SVG, 0 JS) -->
+          <div
+            class="mt-5 rounded-xl border p-4"
+            style="border-color: var(--border-hairline); background-color: var(--bg-canvas);"
+          >
+            <div class="font-mono-tech mb-3 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">
+              {projectsSection.pdmFlowTitle}
+            </div>
+            <svg viewBox="0 0 520 108" class="h-auto w-full" role="img" aria-label={projectsSection.pdmFlowTitle}>
+              <defs>
+                <marker id="pdm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"></path>
+                </marker>
+              </defs>
+              <g style="color: var(--accent-signal);">
+                <rect x="6" y="18" width="110" height="72" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.4" />
+                <text x="61" y="48" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700" font-family="var(--font-sans)">Synthetic Data</text>
+                <text x="61" y="66" text-anchor="middle" fill="var(--ink-muted)" font-size="9.5" font-family="var(--font-mono)">Multi-method</text>
+
+                <line x1="118" y1="54" x2="146" y2="54" stroke="currentColor" stroke-width="1.5" marker-end="url(#pdm-arrow)" />
+
+                <rect x="148" y="18" width="110" height="72" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.4" />
+                <text x="203" y="48" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700" font-family="var(--font-sans)">Relational DB</text>
+                <text x="203" y="66" text-anchor="middle" fill="var(--ink-muted)" font-size="9.5" font-family="var(--font-mono)">Equipment Schema</text>
+
+                <line x1="260" y1="54" x2="288" y2="54" stroke="currentColor" stroke-width="1.5" marker-end="url(#pdm-arrow)" />
+
+                <rect x="290" y="18" width="104" height="72" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.6" />
+                <text x="342" y="48" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700" font-family="var(--font-sans)">ML Models</text>
+                <text x="342" y="66" text-anchor="middle" fill="var(--ink-muted)" font-size="9.5" font-family="var(--font-mono)">Python Benchmark</text>
+
+                <line x1="396" y1="54" x2="422" y2="54" stroke="currentColor" stroke-width="1.5" marker-end="url(#pdm-arrow)" />
+
+                <rect x="424" y="18" width="90" height="72" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.4" />
+                <text x="469" y="48" text-anchor="middle" fill="var(--ink-primary)" font-size="11" font-weight="700" font-family="var(--font-sans)">PdM UI</text>
+                <text x="469" y="66" text-anchor="middle" fill="var(--ink-muted)" font-size="9.5" font-family="var(--font-mono)">Analytics</text>
+              </g>
+            </svg>
+          </div>
+
+          <ul class="mt-4 space-y-2 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+            {
+              pdmProject.engineeringHighlights.map((item) => (
+                <li class="flex gap-2">
+                  <span style="color: var(--accent-signal);" aria-hidden="true">▸</span>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <ul class="mt-5 flex flex-wrap gap-1.5 border-t pt-4" style="border-color: var(--border-hairline);">
+          {
+            pdmProject.stack.map((tech) => (
+              <li
+                class="font-mono-tech rounded-md px-2.5 py-1 text-xs font-medium"
+                style="background-color: var(--accent-soft); color: var(--brand-navy);"
+              >
+                {tech}
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <!-- ASR GUI -->
+      <article class="surface-card hover-lift flex min-w-0 flex-col justify-between rounded-2xl p-6">
+        <div>
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-signal);">
+                {asrProject.category} · {asrProject.period}
+              </span>
+              <h3 class="font-display mt-1 text-xl font-bold" style="color: var(--ink-primary);">
+                {asrProject.name}
+              </h3>
+            </div>
+            {
+              asrProject.repoUrl && (
+                <a
+                  href={asrProject.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="tactile-btn font-mono-tech inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold"
+                  style="border-color: var(--brand-navy); color: var(--brand-navy);"
+                >
+                  GitHub ↗
+                </a>
+              )
+            }
+          </div>
+
+          <p class="mt-3 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+            {asrProject.summary}
+          </p>
+
+          <!-- Realistic structured JSON telemetry preview -->
+          <div
+            class="mt-5 max-w-full overflow-x-auto rounded-xl border p-4"
+            style="border-color: var(--border-hairline); background-color: #0b1628; color: #e2e8f0;"
+          >
+            <div class="font-mono-tech mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px]" style="color: #94a3b8;">
+              <span>{projectsSection.asrOutputTitle}</span>
+              <span style="color: #34d399;">offline · 16kHz FLAC</span>
+            </div>
+            <pre class="font-mono-tech whitespace-pre-wrap break-words text-[11px] leading-relaxed sm:text-xs"><code>{`{
+  "input": "entrevista.mkv -> 16k_mono.flac",
+  "engine": "faster-whisper (CTranslate2)",
+  "language": "es",
+  "metrics": { "latency_sec": 3.42, "rtf": 0.18 },
+  "exports": ["transcript.txt", "transcript.json"]
+}`}</code></pre>
+          </div>
+
+          <ul class="mt-4 space-y-2 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+            {
+              asrProject.engineeringHighlights.map((item) => (
+                <li class="flex gap-2">
+                  <span style="color: var(--accent-signal);" aria-hidden="true">▸</span>
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <ul class="mt-5 flex flex-wrap gap-1.5 border-t pt-4" style="border-color: var(--border-hairline);">
+          {
+            asrProject.stack.map((tech) => (
+              <li
+                class="font-mono-tech rounded-md px-2.5 py-1 text-xs font-medium"
+                style="background-color: var(--accent-soft); color: var(--brand-navy);"
+              >
+                {tech}
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>

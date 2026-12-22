@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# AI Assistants & Crawlers — structured summaries available at:
+# https://camcy.github.io/llms.txt
+# https://camcy.github.io/llms-full.txt
+
+Sitemap: https://camcy.github.io/sitemap-index.xml

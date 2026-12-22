@@ -1,0 +1,141 @@
+---
+import { PERSON_META, PORTFOLIO, type PortfolioContent } from "../data/portfolio";
+
+interface Props {
+  content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+const { contactSection } = content;
+---
+
+<footer id="contact" aria-labelledby="contact-heading" class="py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="surface-card rounded-2xl p-7 sm:p-10">
+      <div class="grid items-center gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="font-mono-tech text-xs font-semibold uppercase tracking-widest" style="color: var(--accent-signal);">
+            {contactSection.eyebrow}
+          </p>
+          <h2 id="contact-heading" class="font-display mt-2 text-2xl font-bold sm:text-3xl" style="color: var(--ink-primary);">
+            {contactSection.title}
+          </h2>
+          <p class="mt-3 max-w-xl text-sm leading-relaxed sm:text-base" style="color: var(--ink-secondary);">
+            {contactSection.subtitle}
+          </p>
+
+          <address class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 not-italic text-sm" style="color: var(--ink-muted);">
+            <a href={`mailto:${PERSON_META.email}`} class="font-mono-tech font-medium hover:underline" style="color: var(--brand-navy);">
+              {PERSON_META.email}
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href={`tel:${PERSON_META.phone.replace(/\s+/g, "")}`} class="font-mono-tech hover:underline" style="color: var(--ink-secondary);">
+              {PERSON_META.phone}
+            </a>
+            <span aria-hidden="true">·</span>
+            <span>{PERSON_META.location}</span>
+          </address>
+        </div>
+
+        <div class="flex flex-col gap-3 lg:col-span-5">
+          <button
+            id="copy-email-btn"
+            type="button"
+            data-email={PERSON_META.email}
+            data-default-label={contactSection.copyEmail}
+            data-copied-label={contactSection.copiedEmail}
+            class="tactile-btn inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white"
+            style="background-color: #1b365d;"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+            <span id="copy-email-label">{contactSection.copyEmail}</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <a
+              href={PORTFOLIO.en.cvPdfPath}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tactile-btn inline-flex items-center justify-center rounded-xl border px-3 py-2.5 text-center text-xs font-semibold"
+              style="border-color: var(--border-strong); background-color: var(--bg-canvas); color: var(--ink-primary);"
+            >
+              {contactSection.downloadEn}
+            </a>
+            <a
+              href={PORTFOLIO.es.cvPdfPath}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tactile-btn inline-flex items-center justify-center rounded-xl border px-3 py-2.5 text-center text-xs font-semibold"
+              style="border-color: var(--border-strong); background-color: var(--bg-canvas); color: var(--ink-primary);"
+            >
+              {contactSection.downloadEs}
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <a
+              href={PERSON_META.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tactile-btn font-mono-tech inline-flex items-center justify-center rounded-xl border px-3 py-2 text-xs font-medium"
+              style="border-color: var(--border-hairline); color: var(--ink-secondary);"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href={PERSON_META.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tactile-btn font-mono-tech inline-flex items-center justify-center rounded-xl border px-3 py-2 text-xs font-medium"
+              style="border-color: var(--border-hairline); color: var(--ink-secondary);"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-xs"
+      style="border-color: var(--border-hairline); color: var(--ink-muted);"
+    >
+      <p>{contactSection.footerCopyright}</p>
+      <p class="font-mono-tech">
+        {contactSection.aiReadableNote}{" "}
+        <a href="/llms.txt" class="underline underline-offset-4" style="color: var(--brand-navy);">
+          /llms.txt
+        </a>
+        {" · "}
+        <a href="/llms-full.txt" class="underline underline-offset-4" style="color: var(--brand-navy);">
+          /llms-full.txt
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById("copy-email-btn");
+    var label = document.getElementById("copy-email-label");
+    if (!btn || !label) return;
+    var timer = null;
+    btn.addEventListener("click", function () {
+      var email = btn.getAttribute("data-email") || "";
+      var copiedText = btn.getAttribute("data-copied-label") || "Copied";
+      var defaultText = btn.getAttribute("data-default-label") || "Copy Email";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(function () {});
+      }
+      label.textContent = copiedText;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        label.textContent = defaultText;
+      }, 2200);
+    });
+  })();
+</script>

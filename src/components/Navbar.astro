@@ -1,0 +1,105 @@
+---
+import type { PortfolioContent } from "../data/portfolio";
+
+interface Props {
+  content: PortfolioContent;
+}
+
+const { content } = Astro.props;
+---
+
+<header
+  class="sticky top-0 z-40 border-b backdrop-blur-md"
+  style="background-color: color-mix(in srgb, var(--bg-canvas) 86%, transparent); border-color: var(--border-hairline);"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a
+      href={content.canonicalPath}
+      class="font-display inline-flex items-center gap-2 text-base font-bold tracking-tight"
+      style="color: var(--ink-primary);"
+      aria-label="Camilo Castañeda Yepes — Home"
+    >
+      <span
+        class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold"
+        style="background-color: #1b365d; color: #f8fafc;"
+      >
+        CC<span style="color: #38bdf8;">.</span>
+      </span>
+      <span class="hidden sm:inline">Camilo Castañeda</span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-6 md:flex">
+      <a href="#prosavis" class="text-sm font-medium transition-colors hover:opacity-80" style="color: var(--ink-secondary);">
+        {content.nav.prosavis}
+      </a>
+      <a href="#mib" class="text-sm font-medium transition-colors hover:opacity-80" style="color: var(--ink-secondary);">
+        {content.nav.mib}
+      </a>
+      <a href="#projects" class="text-sm font-medium transition-colors hover:opacity-80" style="color: var(--ink-secondary);">
+        {content.nav.projects}
+      </a>
+      <a href="#experience" class="text-sm font-medium transition-colors hover:opacity-80" style="color: var(--ink-secondary);">
+        {content.nav.experience}
+      </a>
+      <a href="#contact" class="text-sm font-medium transition-colors hover:opacity-80" style="color: var(--ink-secondary);">
+        {content.nav.contact}
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href={content.cvPdfPath}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="tactile-btn font-mono-tech hidden rounded-lg border px-3 py-1.5 text-xs font-medium sm:inline-flex"
+        style="border-color: var(--border-hairline); background-color: var(--bg-surface); color: var(--ink-primary);"
+      >
+        {content.nav.cv}
+      </a>
+
+      <a
+        href={content.alternatePath}
+        hreflang={content.locale === "en" ? "es" : "en"}
+        class="tactile-btn font-mono-tech inline-flex h-8 items-center justify-center rounded-lg border px-2.5 text-xs font-semibold"
+        style="border-color: var(--border-hairline); background-color: var(--bg-surface); color: var(--brand-navy);"
+        aria-label={content.locale === "en" ? "Cambiar a Español" : "Switch to English"}
+      >
+        {content.alternateLabel}
+      </a>
+
+      <button
+        id="theme-toggle-btn"
+        type="button"
+        class="tactile-btn inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border"
+        style="border-color: var(--border-hairline); background-color: var(--bg-surface); color: var(--ink-primary);"
+        aria-label={content.nav.themeToggleLabel}
+        title={content.nav.themeToggleLabel}
+      >
+        <!-- Moon (visible in light mode) -->
+        <svg class="theme-icon-moon h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+        <!-- Sun (visible in dark mode) -->
+        <svg class="theme-icon-sun h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById("theme-toggle-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      var next = current === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem("camcy-theme", next);
+      } catch (_) {}
+    });
+  })();
+</script>
