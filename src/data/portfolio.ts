@@ -168,7 +168,7 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
       meta: "App Lead Developer · Oct 2025 – Present · Production",
       summary:
         "Local services marketplace across Android, iOS, and Web. I lead the Flutter app, React admin dashboard, Firebase Cloud Functions v2 backend, and Gemini AI integration.",
-      stats: "1,500+ users · 900+ providers · 600+ clients · 97 in Cartago",
+      stats: "1,500+ users · 900+ providers · 600+ clients",
       liveUrl: "https://www.prosavis.com",
       liveLabel: "prosavis.com ↗",
       layers: [
@@ -357,7 +357,7 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
       meta: "App Lead Developer · Oct 2025 – Actualidad · Producción",
       summary:
         "Plataforma de servicios locales en Android, iOS y Web. Lidero la app en Flutter, el panel administrativo en React, el backend en Firebase Cloud Functions v2 y la integración con Gemini AI.",
-      stats: "1,500+ usuarios · 900+ prestadores · 600+ clientes · 97 en Cartago",
+      stats: "1,500+ usuarios · 900+ prestadores · 600+ clientes",
       liveUrl: "https://www.prosavis.com",
       liveLabel: "prosavis.com ↗",
       layers: [
