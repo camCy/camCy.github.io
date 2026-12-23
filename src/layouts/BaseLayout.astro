@@ -24,8 +24,8 @@ const jsonLd = JSON.stringify(buildJsonLdGraph(content.locale));
     <meta name="description" content={content.seo.description} />
     <meta name="author" content={PERSON_META.name} />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#091322" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f6f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0d0e" media="(prefers-color-scheme: dark)" />
 
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
@@ -34,29 +34,23 @@ const jsonLd = JSON.stringify(buildJsonLdGraph(content.locale));
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="text/plain" title="LLM Summary" href="/llms.txt" />
 
-    <!-- Open Graph / Social -->
     <meta property="og:type" content="profile" />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={content.seo.title} />
     <meta property="og:description" content={content.seo.description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1584" />
-    <meta property="og:image:height" content="396" />
-    <meta property="og:locale" content={content.locale === "es" ? "es_CO" : "en_US"} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={content.seo.title} />
     <meta name="twitter:description" content={content.seo.description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Fonts (preconnect + swap, zero layout blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Anti-FOUC theme bootstrap: follows OS prefers-color-scheme by default -->
     <script is:inline>
       (function () {
         try {
@@ -64,13 +58,12 @@ const jsonLd = JSON.stringify(buildJsonLdGraph(content.locale));
           var mq = window.matchMedia("(prefers-color-scheme: dark)");
           var resolve = function () {
             var current = localStorage.getItem(key);
-            var theme =
+            document.documentElement.dataset.theme =
               current === "light" || current === "dark"
                 ? current
                 : mq.matches
                   ? "dark"
                   : "light";
-            document.documentElement.dataset.theme = theme;
           };
           resolve();
           if (mq.addEventListener) {
@@ -82,18 +75,16 @@ const jsonLd = JSON.stringify(buildJsonLdGraph(content.locale));
       })();
     </script>
 
-    <!-- Structured Data for Search Engines & AI Agents -->
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
-  <body class="min-h-screen antialiased selection:bg-blue-600 selection:text-white">
+  <body class="min-h-screen antialiased">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
-      style="background-color: var(--brand-navy); color: var(--bg-canvas);"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:px-3 focus:py-2 focus:text-sm focus:font-medium"
+      style="background-color: var(--ink); color: var(--bg);"
     >
       {content.nav.skipToContent}
     </a>
-
     <slot />
   </body>
 </html>

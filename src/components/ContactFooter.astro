@@ -6,115 +6,57 @@ interface Props {
 }
 
 const { content } = Astro.props;
-const { contactSection } = content;
+const { footer } = content;
 ---
 
-<footer id="contact" aria-labelledby="contact-heading" class="py-16 sm:py-20">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="surface-card rounded-2xl p-7 sm:p-10">
-      <div class="grid items-center gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <p class="font-mono-tech text-xs font-semibold uppercase tracking-widest" style="color: var(--accent-signal);">
-            {contactSection.eyebrow}
-          </p>
-          <h2 id="contact-heading" class="font-display mt-2 text-2xl font-bold sm:text-3xl" style="color: var(--ink-primary);">
-            {contactSection.title}
-          </h2>
-          <p class="mt-3 max-w-xl text-sm leading-relaxed sm:text-base" style="color: var(--ink-secondary);">
-            {contactSection.subtitle}
-          </p>
+<footer id="contact" class="rule-t py-16 sm:py-24">
+  <div class="mx-auto max-w-5xl px-5 sm:px-8">
+    <h2 class="font-display text-4xl font-semibold sm:text-5xl" style="color: var(--ink);">
+      {footer.heading}
+    </h2>
 
-          <address class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 not-italic text-sm" style="color: var(--ink-muted);">
-            <a href={`mailto:${PERSON_META.email}`} class="font-mono-tech font-medium hover:underline" style="color: var(--brand-navy);">
-              {PERSON_META.email}
-            </a>
-            <span aria-hidden="true">·</span>
-            <a href={`tel:${PERSON_META.phone.replace(/\s+/g, "")}`} class="font-mono-tech hover:underline" style="color: var(--ink-secondary);">
-              {PERSON_META.phone}
-            </a>
-            <span aria-hidden="true">·</span>
-            <span>{PERSON_META.location}</span>
-          </address>
-        </div>
-
-        <div class="flex flex-col gap-3 lg:col-span-5">
-          <button
-            id="copy-email-btn"
-            type="button"
-            data-email={PERSON_META.email}
-            data-default-label={contactSection.copyEmail}
-            data-copied-label={contactSection.copiedEmail}
-            class="tactile-btn inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white"
-            style="background-color: #1b365d;"
-          >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-            </svg>
-            <span id="copy-email-label">{contactSection.copyEmail}</span>
-          </button>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <a
-              href={PORTFOLIO.en.cvPdfPath}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="tactile-btn inline-flex items-center justify-center rounded-xl border px-3 py-2.5 text-center text-xs font-semibold"
-              style="border-color: var(--border-strong); background-color: var(--bg-canvas); color: var(--ink-primary);"
-            >
-              {contactSection.downloadEn}
-            </a>
-            <a
-              href={PORTFOLIO.es.cvPdfPath}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="tactile-btn inline-flex items-center justify-center rounded-xl border px-3 py-2.5 text-center text-xs font-semibold"
-              style="border-color: var(--border-strong); background-color: var(--bg-canvas); color: var(--ink-primary);"
-            >
-              {contactSection.downloadEs}
-            </a>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <a
-              href={PERSON_META.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="tactile-btn font-mono-tech inline-flex items-center justify-center rounded-xl border px-3 py-2 text-xs font-medium"
-              style="border-color: var(--border-hairline); color: var(--ink-secondary);"
-            >
-              LinkedIn ↗
-            </a>
-            <a
-              href={PERSON_META.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="tactile-btn font-mono-tech inline-flex items-center justify-center rounded-xl border px-3 py-2 text-xs font-medium"
-              style="border-color: var(--border-hairline); color: var(--ink-secondary);"
-            >
-              GitHub ↗
-            </a>
-          </div>
-        </div>
-      </div>
+    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <a
+        href={`mailto:${PERSON_META.email}`}
+        class="text-base font-medium underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70 sm:text-lg"
+        style="color: var(--ink);"
+      >
+        {PERSON_META.email}
+      </a>
+      <button
+        id="copy-email-btn"
+        type="button"
+        data-email={PERSON_META.email}
+        data-default-label={footer.copyEmail}
+        data-copied-label={footer.copiedEmail}
+        class="pressable font-mono-label cursor-pointer rounded-full border px-3 py-1 text-xs font-medium"
+        style="border-color: var(--rule-strong); color: var(--ink-2);"
+      >
+        <span id="copy-email-label">{footer.copyEmail}</span>
+      </button>
     </div>
 
-    <div
-      class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-xs"
-      style="border-color: var(--border-hairline); color: var(--ink-muted);"
-    >
-      <p>{contactSection.footerCopyright}</p>
-      <p class="font-mono-tech">
-        {contactSection.aiReadableNote}{" "}
-        <a href="/llms.txt" class="underline underline-offset-4" style="color: var(--brand-navy);">
-          /llms.txt
-        </a>
-        {" · "}
-        <a href="/llms-full.txt" class="underline underline-offset-4" style="color: var(--brand-navy);">
-          /llms-full.txt
-        </a>
-      </p>
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm" style="color: var(--muted);">
+      <a href={PORTFOLIO.en.cvPdfPath} target="_blank" rel="noopener noreferrer" class="hover:opacity-75">
+        {footer.cvEn}
+      </a>
+      <a href={PORTFOLIO.es.cvPdfPath} target="_blank" rel="noopener noreferrer" class="hover:opacity-75">
+        {footer.cvEs}
+      </a>
+      <a href={PERSON_META.linkedinUrl} target="_blank" rel="noopener noreferrer" class="hover:opacity-75">
+        LinkedIn ↗
+      </a>
+      <a href={PERSON_META.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:opacity-75">
+        GitHub ↗
+      </a>
+      <a href="/llms.txt" class="font-mono-label text-xs hover:opacity-75">
+        llms.txt
+      </a>
     </div>
+
+    <p class="mt-10 text-xs" style="color: var(--muted);">
+      {footer.meta}
+    </p>
   </div>
 </footer>
 
@@ -127,7 +69,7 @@ const { contactSection } = content;
     btn.addEventListener("click", function () {
       var email = btn.getAttribute("data-email") || "";
       var copiedText = btn.getAttribute("data-copied-label") || "Copied";
-      var defaultText = btn.getAttribute("data-default-label") || "Copy Email";
+      var defaultText = btn.getAttribute("data-default-label") || "Copy email";
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).catch(function () {});
       }
@@ -135,7 +77,7 @@ const { contactSection } = content;
       if (timer) clearTimeout(timer);
       timer = setTimeout(function () {
         label.textContent = defaultText;
-      }, 2200);
+      }, 2000);
     });
   })();
 </script>

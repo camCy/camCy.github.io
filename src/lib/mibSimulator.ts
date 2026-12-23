@@ -3,165 +3,113 @@ export interface DemoAccount {
   name: string;
   kind: "Banco" | "Billetera" | "Efectivo";
   balance: number;
-  badgeBg: string;
-  badgeText: string;
-  shortCode: string;
+  monogram: string;
 }
 
 export interface DemoTransaction {
   id: string;
   accountId: string;
   accountName: string;
-  type: "income" | "expense" | "transfer";
+  type: "income" | "expense";
   amount: number;
   description: string;
   dateLabel: string;
-  providerUsed?: "Groq (Llama 3.3)" | "Gemini 2.0 Flash (Fallback)";
 }
 
-export interface DemoLoan {
-  id: string;
+export interface DemoCreditCard {
   name: string;
-  type: "lent" | "borrowed";
-  principal: number;
-  paid: number;
-  status: "active" | "settled";
+  creditLimit: number;
+  debt: number;
+  cashbackAvailable: number;
+  installments: Array<{ label: string; current: number; total: number; monthly: number }>;
 }
 
-export interface VoicePreset {
+export interface VoiceSample {
   id: string;
-  utterance: string;
-  parsed: {
-    type: "income" | "expense";
-    amount: number;
-    accountId: string;
-    accountName: string;
-    description: string;
-  };
+  phrase: string;
+  type: "income" | "expense";
+  amount: number;
+  accountId: string;
+  accountName: string;
+  description: string;
 }
 
-/** 100% FICTIONAL sample records for the interactive MIB showcase. */
+/** Strictly generic fictional accounts — zero real bank names or personal data. */
 export const INITIAL_ACCOUNTS: DemoAccount[] = [
-  {
-    id: "davivienda",
-    name: "Davivienda",
-    kind: "Banco",
-    balance: 2_450_000,
-    badgeBg: "#DC2626",
-    badgeText: "#FFFFFF",
-    shortCode: "DV",
-  },
-  {
-    id: "nu",
-    name: "Nu",
-    kind: "Banco",
-    balance: 890_000,
-    badgeBg: "#820AD1",
-    badgeText: "#FFFFFF",
-    shortCode: "nu",
-  },
-  {
-    id: "nequi",
-    name: "Nequi",
-    kind: "Billetera",
-    balance: 360_000,
-    badgeBg: "#1E1B4B",
-    badgeText: "#F472B6",
-    shortCode: "NQ",
-  },
-  {
-    id: "efectivo",
-    name: "Efectivo",
-    kind: "Efectivo",
-    balance: 220_000,
-    badgeBg: "#10B981",
-    badgeText: "#FFFFFF",
-    shortCode: "$",
-  },
+  { id: "banco", name: "Banco", kind: "Banco", balance: 2_400_000, monogram: "B" },
+  { id: "ahorros", name: "Ahorros", kind: "Banco", balance: 1_150_000, monogram: "A" },
+  { id: "billetera", name: "Billetera", kind: "Billetera", balance: 420_000, monogram: "W" },
+  { id: "efectivo", name: "Efectivo", kind: "Efectivo", balance: 180_000, monogram: "$" },
 ];
 
 export const INITIAL_TRANSACTIONS: DemoTransaction[] = [
   {
-    id: "tx-1",
-    accountId: "davivienda",
-    accountName: "Davivienda",
+    id: "t1",
+    accountId: "banco",
+    accountName: "Banco",
     type: "income",
-    amount: 3_200_000,
-    description: "Honorarios demo",
+    amount: 3_000_000,
+    description: "Ingreso mensual",
     dateLabel: "15 Dic",
   },
   {
-    id: "tx-2",
-    accountId: "nu",
-    accountName: "Nu",
+    id: "t2",
+    accountId: "billetera",
+    accountName: "Billetera",
     type: "expense",
-    amount: 780_000,
-    description: "Mercado mensual",
+    amount: 640_000,
+    description: "Mercado",
     dateLabel: "17 Dic",
   },
   {
-    id: "tx-3",
-    accountId: "nequi",
-    accountName: "Nequi",
+    id: "t3",
+    accountId: "efectivo",
+    accountName: "Efectivo",
     type: "expense",
-    amount: 185_000,
-    description: "Internet y servicios",
+    amount: 120_000,
+    description: "Transporte",
     dateLabel: "19 Dic",
   },
 ];
 
-export const INITIAL_LOANS: DemoLoan[] = [
-  {
-    id: "loan-1",
-    name: "Préstamo a Mateo (Demo)",
-    type: "lent",
-    principal: 400_000,
-    paid: 250_000,
-    status: "active",
-  },
-  {
-    id: "loan-2",
-    name: "Cuota Monitor (Demo)",
-    type: "borrowed",
-    principal: 600_000,
-    paid: 450_000,
-    status: "active",
-  },
-];
+export const DEMO_CREDIT_CARD: DemoCreditCard = {
+  name: "Tarjeta",
+  creditLimit: 4_000_000,
+  debt: 920_000,
+  cashbackAvailable: 34_500,
+  installments: [
+    { label: "Monitor", current: 3, total: 6, monthly: 180_000 },
+    { label: "Suscripción anual", current: 2, total: 12, monthly: 45_000 },
+  ],
+};
 
-export const VOICE_PRESETS: VoicePreset[] = [
+export const VOICE_SAMPLES: VoiceSample[] = [
   {
     id: "lunch",
-    utterance: "Gasté 45 mil en almuerzo con Nequi",
-    parsed: {
-      type: "expense",
-      amount: 45_000,
-      accountId: "nequi",
-      accountName: "Nequi",
-      description: "Almuerzo",
-    },
+    phrase: "Gasté 45 mil en almuerzo con Billetera",
+    type: "expense",
+    amount: 45_000,
+    accountId: "billetera",
+    accountName: "Billetera",
+    description: "Almuerzo",
   },
   {
-    id: "freelance",
-    utterance: "Recibí 420 mil por asesoría en Davivienda",
-    parsed: {
-      type: "income",
-      amount: 420_000,
-      accountId: "davivienda",
-      accountName: "Davivienda",
-      description: "Asesoría técnica",
-    },
+    id: "income",
+    phrase: "Recibí 350 mil en Banco",
+    type: "income",
+    amount: 350_000,
+    accountId: "banco",
+    accountName: "Banco",
+    description: "Ingreso extra",
   },
   {
-    id: "transport",
-    utterance: "Pagué 65 mil de transporte desde Nu",
-    parsed: {
-      type: "expense",
-      amount: 65_000,
-      accountId: "nu",
-      accountName: "Nu",
-      description: "Transporte",
-    },
+    id: "coffee",
+    phrase: "Pagué 18 mil en efectivo",
+    type: "expense",
+    amount: 18_000,
+    accountId: "efectivo",
+    accountName: "Efectivo",
+    description: "Café",
   },
 ];
 
@@ -172,82 +120,57 @@ export function formatCop(value: number): string {
 }
 
 export function computeTotalBalance(accounts: DemoAccount[]): number {
-  return accounts.reduce((acc, item) => acc + item.balance, 0);
+  return accounts.reduce((sum, a) => sum + a.balance, 0);
 }
 
 export function computeFlowSummary(transactions: DemoTransaction[]): {
   income: number;
   expense: number;
-  incomePercent: number;
-  expensePercent: number;
+  incomePct: number;
+  expensePct: number;
 } {
   let income = 0;
   let expense = 0;
   for (const tx of transactions) {
     if (tx.type === "income") income += tx.amount;
-    if (tx.type === "expense") expense += tx.amount;
+    else expense += tx.amount;
   }
   const total = income + expense;
   if (total === 0) {
-    return { income: 0, expense: 0, incomePercent: 50, expensePercent: 50 };
+    return { income: 0, expense: 0, incomePct: 50, expensePct: 50 };
   }
-  const incomePercent = Math.round((income / total) * 100);
+  const incomePct = Math.round((income / total) * 100);
+  return { income, expense, incomePct, expensePct: 100 - incomePct };
+}
+
+export function applyVoiceSample(
+  accounts: DemoAccount[],
+  transactions: DemoTransaction[],
+  sample: VoiceSample
+): { accounts: DemoAccount[]; transactions: DemoTransaction[] } {
+  const delta = sample.type === "income" ? sample.amount : -sample.amount;
   return {
-    income,
-    expense,
-    incomePercent,
-    expensePercent: 100 - incomePercent,
+    accounts: accounts.map((acc) =>
+      acc.id === sample.accountId
+        ? { ...acc, balance: Math.max(0, acc.balance + delta) }
+        : acc
+    ),
+    transactions: [
+      {
+        id: `tx-${Date.now()}-${sample.id}`,
+        accountId: sample.accountId,
+        accountName: sample.accountName,
+        type: sample.type,
+        amount: sample.amount,
+        description: sample.description,
+        dateLabel: "Hoy",
+      },
+      ...transactions,
+    ],
   };
 }
 
-export function applyVoicePreset(
-  accounts: DemoAccount[],
-  transactions: DemoTransaction[],
-  preset: VoicePreset,
-  simulateFallback: boolean
-): {
-  accounts: DemoAccount[];
-  transactions: DemoTransaction[];
-  engine: "Groq (Llama 3.3)" | "Gemini 2.0 Flash (Fallback)";
-  latencyMs: number;
-  jsonPayload: Record<string, string | number>;
-} {
-  const delta =
-    preset.parsed.type === "income" ? preset.parsed.amount : -preset.parsed.amount;
-
-  const nextAccounts = accounts.map((acc) =>
-    acc.id === preset.parsed.accountId
-      ? { ...acc, balance: Math.max(0, acc.balance + delta) }
-      : acc
-  );
-
-  const engine = simulateFallback
-    ? "Gemini 2.0 Flash (Fallback)"
-    : "Groq (Llama 3.3)";
-
-  const nextTx: DemoTransaction = {
-    id: `tx-voice-${Date.now()}-${preset.id}`,
-    accountId: preset.parsed.accountId,
-    accountName: preset.parsed.accountName,
-    type: preset.parsed.type,
-    amount: preset.parsed.amount,
-    description: preset.parsed.description,
-    dateLabel: "Hoy",
-    providerUsed: engine,
-  };
-
-  return {
-    accounts: nextAccounts,
-    transactions: [nextTx, ...transactions],
-    engine,
-    latencyMs: simulateFallback ? 410 : 145,
-    jsonPayload: {
-      engine: simulateFallback ? "gemini-2.0-flash" : "groq-primary",
-      locale: "es_CO",
-      type: preset.parsed.type,
-      amount_cop: preset.parsed.amount,
-      account: preset.parsed.accountName,
-      description: preset.parsed.description,
-    },
-  };
+export function cardUtilizationPct(card: DemoCreditCard): number {
+  if (card.creditLimit <= 0) return 0;
+  return Math.round((card.debt / card.creditLimit) * 100);
 }

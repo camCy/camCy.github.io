@@ -3,42 +3,17 @@ export type Locale = "en" | "es";
 export interface ProsavisLayer {
   id: "mobile" | "backend" | "panel" | "web";
   name: string;
-  tag: string;
-  summary: string;
-  stack: string[];
-  highlights: string[];
+  note: string;
+  stack: string;
 }
 
-export interface ProsavisScreen {
-  id: string;
-  label: string;
-  caption: string;
-  lightSrc: string;
-  darkSrc: string;
-}
-
-export interface CuratedProject {
-  id: "groq-dictation" | "pdm-manager" | "asr-gui";
-  name: string;
-  category: string;
-  period: string;
-  visibility: "public" | "private" | "research";
-  visibilityLabel: string;
-  repoUrl?: string;
-  summary: string;
-  engineeringHighlights: string[];
-  stack: string[];
-}
-
-export interface ExperienceItem {
-  company: string;
-  role: string;
+export interface ExperienceRow {
   period: string;
   startDate: string;
-  endDate?: string;
+  role: string;
+  company: string;
   location: string;
-  bullets: string[];
-  stack: string[];
+  summary: string;
 }
 
 export interface PortfolioContent {
@@ -47,112 +22,105 @@ export interface PortfolioContent {
   alternatePath: string;
   alternateLabel: string;
   cvPdfPath: string;
-  seo: {
-    title: string;
-    description: string;
-  };
+  seo: { title: string; description: string };
   nav: {
     work: string;
-    prosavis: string;
-    mib: string;
-    projects: string;
-    experience: string;
+    about: string;
     contact: string;
-    cv: string;
+    resume: string;
     skipToContent: string;
     themeToggleLabel: string;
   };
   hero: {
-    availability: string;
-    degreeBadge: string;
+    greeting: string;
     name: string;
-    headline: string;
-    thesis: string;
-    primaryCta: string;
-    secondaryCta: string;
-    metrics: Array<{ value: string; label: string }>;
-    pillarTitle: string;
-    pillars: Array<{
-      id: string;
-      label: string;
-      title: string;
-      detail: string;
-      stack: string[];
-    }>;
+    role: string;
+    bio: string;
+    ctaResume: string;
+    ctaWork: string;
   };
+  workLabel: string;
   prosavis: {
-    eyebrow: string;
     title: string;
-    subtitle: string;
-    rolePeriod: string;
+    meta: string;
+    summary: string;
+    stats: string;
     liveUrl: string;
     liveLabel: string;
-    storesNote: string;
-    metrics: Array<{ value: string; label: string }>;
-    explorerHeading: string;
-    screensHeading: string;
     layers: ProsavisLayer[];
-    screens: ProsavisScreen[];
+    screens: Array<{
+      id: string;
+      alt: string;
+      lightSrc: string;
+      darkSrc: string;
+    }>;
   };
   mib: {
-    eyebrow: string;
     title: string;
-    subtitle: string;
-    demoBadge: string;
-    privacyNote: string;
-    stack: string[];
-    architectureBullets: string[];
-    voicePromptLabel: string;
-    fallbackToggleLabel: string;
+    meta: string;
+    summary: string;
+    stack: string;
+    demoNote: string;
+    voiceLabel: string;
     resetLabel: string;
     tabs: {
       home: string;
       accounts: string;
-      loans: string;
+      cards: string;
       voice: string;
     };
   };
-  projectsSection: {
-    eyebrow: string;
+  groq: {
     title: string;
-    subtitle: string;
-    groqGalleryCaption: {
-      terminal: string;
-      daylight: string;
+    meta: string;
+    summary: string;
+    stack: string;
+    branchNote: string;
+    modes: {
+      idle: string;
+      recording: string;
+      processing: string;
+      menu: string;
     };
-    pdmFlowTitle: string;
-    asrOutputTitle: string;
-    items: CuratedProject[];
+    captionTitle: string;
+    captionText: string;
+  };
+  otherWork: {
+    pdm: {
+      title: string;
+      meta: string;
+      summary: string;
+      stack: string;
+    };
+    asr: {
+      title: string;
+      meta: string;
+      summary: string;
+      stack: string;
+      repoUrl: string;
+      repoLabel: string;
+    };
   };
   experienceSection: {
-    eyebrow: string;
-    title: string;
-    educationTitle: string;
-    certificationsTitle: string;
-    skillsTitle: string;
-    languagesTitle: string;
-    items: ExperienceItem[];
+    label: string;
+    rows: ExperienceRow[];
     education: {
       degree: string;
-      institution: string;
+      school: string;
       period: string;
-      location: string;
-      highlights: string[];
+      note: string;
     };
     certifications: string[];
-    skills: Array<{ category: string; items: string[] }>;
-    languages: string[];
+    stackLine: string;
+    languages: string;
   };
-  contactSection: {
-    eyebrow: string;
-    title: string;
-    subtitle: string;
+  footer: {
+    heading: string;
     copyEmail: string;
     copiedEmail: string;
-    downloadEn: string;
-    downloadEs: string;
-    aiReadableNote: string;
-    footerCopyright: string;
+    cvEn: string;
+    cvEs: string;
+    meta: string;
   };
 }
 
@@ -160,7 +128,7 @@ export const PERSON_META = {
   name: "Camilo Castañeda Yepes",
   email: "camilocastanedayepes@gmail.com",
   phone: "+57 301 229 1448",
-  location: "Pereira, Risaralda, Colombia",
+  location: "Pereira, Colombia",
   siteUrl: "https://camcy.github.io",
   githubUrl: "https://github.com/camCy",
   linkedinUrl: "https://www.linkedin.com/in/camilo-castaneda-yepes",
@@ -175,402 +143,188 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
     alternateLabel: "ES",
     cvPdfPath: "/cv/Camilo_Castaneda_Yepes_CV_EN.pdf",
     seo: {
-      title:
-        "Camilo Castañeda Yepes — Systems & Telecommunications Engineer | Full Stack, Software & Data",
+      title: "Camilo Castañeda Yepes — Systems & Telecommunications Engineer",
       description:
-        "Portfolio of Camilo Castañeda Yepes, Systems & Telecommunications Engineer (Mid-level). App Lead Developer at Prosavis (1,500+ users), full-stack TypeScript/React/Flutter, Firebase/GCP, AWS/SQL Server ETL, and applied AI engineering.",
+        "Systems & Telecommunications Engineer building mobile apps, web systems, cloud backends, and Rust/Python AI tools. App Lead Developer at Prosavis.",
     },
     nav: {
-      work: "Selected Work",
-      prosavis: "Prosavis",
-      mib: "MIB Demo",
-      projects: "Projects",
-      experience: "Experience",
+      work: "Work",
+      about: "Experience",
       contact: "Contact",
-      cv: "ATS CV",
-      skipToContent: "Skip to main content",
-      themeToggleLabel: "Toggle light or dark theme",
+      resume: "CV",
+      skipToContent: "Skip to content",
+      themeToggleLabel: "Toggle light or dark mode",
     },
     hero: {
-      availability: "Open to Remote & Hybrid · Mid-level",
-      degreeBadge: "Systems & Telecommunications Engineer",
+      greeting: "Pereira, Colombia · Open to remote",
       name: "Camilo Castañeda Yepes",
-      headline: "Software, Full Stack & Data/Cloud Engineering",
-      thesis:
-        "I design and ship production mobile/web applications, cloud backends, and ETL data pipelines. Currently App Lead Developer at Prosavis (1,500+ users across Android & iOS), with prior remote experience delivering SQL Server/AWS systems under ISO 27001.",
-      primaryCta: "Download ATS CV (EN)",
-      secondaryCta: "Inspect Architecture",
-      metrics: [
-        { value: "2.5+ yrs", label: "Industry & Applied Research" },
-        { value: "1,500+", label: "Active Users at Prosavis" },
-        { value: "ISO 27001", label: "Security & Cloud Ops" },
-      ],
-      pillarTitle: "Core Engineering Scope",
-      pillars: [
-        {
-          id: "fullstack",
-          label: "01 · Mobile & Web",
-          title: "Production Full-Stack Delivery",
-          detail:
-            "Flutter (Clean Architecture, BLoC, GoRouter), React 18/19, TypeScript, Next.js, and Electron apps engineered for maintainability.",
-          stack: ["TypeScript", "React", "Flutter", "Dart", "Tailwind CSS"],
-        },
-        {
-          id: "cloud",
-          label: "02 · Cloud & Data",
-          title: "Serverless Backends & ETL Pipelines",
-          detail:
-            "Firebase Cloud Functions v2 (Node.js/Express), Firestore Security Rules, GCP, AWS, and multi-source Microsoft SQL Server ETL.",
-          stack: ["Node.js", "Firebase/GCP", "AWS", "SQL Server", "SQLite"],
-        },
-        {
-          id: "ai",
-          label: "03 · Applied AI",
-          title: "Practical LLM & Speech Pipelines",
-          detail:
-            "Production Gemini AI integrations, Groq + Gemini fallback orchestration, offline faster-whisper ASR, and ML predictive maintenance.",
-          stack: ["Python", "Gemini", "Groq", "Whisper", "FastAPI"],
-        },
-      ],
+      role: "Systems & Telecommunications Engineer — shipping mobile, web, data, and AI software.",
+      bio: "App Lead Developer at Prosavis (1,500+ users). Previously built SQL Server ETL pipelines and AWS operations under ISO 27001. Comfortable moving between Flutter, React/TypeScript, Firebase/GCP, Rust, and Python.",
+      ctaResume: "Resume (PDF)",
+      ctaWork: "Selected work",
     },
+    workLabel: "Selected Work",
     prosavis: {
-      eyebrow: "Flagship Production System",
-      title: "Prosavis — Multi-Platform Local Services Marketplace",
-      subtitle:
-        "End-to-end engineering ownership as App Lead Developer across the Flutter mobile app, Firebase/GCP serverless backend, React TypeScript admin dashboard, and web storefront.",
-      rolePeriod: "App Lead Developer · Oct 2025 – Present",
+      title: "Prosavis",
+      meta: "App Lead Developer · Oct 2025 – Present · Production",
+      summary:
+        "Local services marketplace across Android, iOS, and Web. I lead the Flutter app, React admin dashboard, Firebase Cloud Functions v2 backend, and Gemini AI integration.",
+      stats: "1,500+ users · 900+ providers · 600+ clients · 97 in Cartago",
       liveUrl: "https://www.prosavis.com",
-      liveLabel: "Visit prosavis.com",
-      storesNote: "Published on Google Play & Apple App Store (Colombia)",
-      metrics: [
-        { value: "1,500+", label: "Total Users" },
-        { value: "900+", label: "Service Providers" },
-        { value: "600+", label: "Clients" },
-        { value: "97", label: "Providers in Cartago Expansion" },
-      ],
-      explorerHeading: "Interactive 4-Layer System Architecture",
-      screensHeading: "Public App Storefront & Flow Previews",
+      liveLabel: "prosavis.com ↗",
       layers: [
         {
           id: "mobile",
-          name: "Flutter Mobile App",
-          tag: "Android & iOS · Clean Architecture",
-          summary:
-            "Three-layer Clean Architecture (Presentation, Domain, Data) with BLoC state management, GoRouter navigation, and GetIt dependency injection.",
-          stack: [
-            "Flutter / Dart",
-            "flutter_bloc",
-            "GoRouter",
-            "GetIt",
-            "Gemini AI",
-            "Remote Config",
-          ],
-          highlights: [
-            "Remote-controlled forced and optional app version updates via Firebase Remote Config.",
-            "Google & Apple Sign-In, geolocation/geocoding, Crashlytics, App Check, and Performance telemetry.",
-            "Integrated Gemini AI conversational assistance directly into the client workflow.",
-          ],
+          name: "Flutter App",
+          note: "Clean Architecture, BLoC, GoRouter, GetIt, Google/Apple Sign-In, Remote Config updates, and Gemini AI chat.",
+          stack: "Flutter · Dart · BLoC · Firebase",
         },
         {
           id: "backend",
-          name: "Centralized Firebase / GCP Backend",
-          tag: "Cloud Functions v2 · Node.js 20",
-          summary:
-            "Shared serverless backend serving both the Flutter app and React admin dashboard with strict Firestore/Storage security rules and automated tests.",
-          stack: [
-            "TypeScript",
-            "Node.js 20",
-            "Cloud Functions v2",
-            "Express",
-            "Firestore",
-            "Jest",
-          ],
-          highlights: [
-            "Modular functions for auth sync, referral counters, service quality scoring, verification workflows, and scheduled housekeeping.",
-            "Hardened HTTP middleware using Helmet, CORS, rate limiting, and validator guards.",
-            "Jest unit test suites covering scoring logic and security guards.",
-          ],
+          name: "Cloud Functions v2",
+          note: "Shared Node.js 20 + Express API handling auth sync, referrals, quality scoring, verifications, security rules, and Jest tests.",
+          stack: "TypeScript · Node.js 20 · Firestore · Jest",
         },
         {
           id: "panel",
-          name: "React Admin Dashboard",
-          tag: "React 18 + TypeScript · Vite",
-          summary:
-            "Operational control center for managing user accounts, provider verifications, service moderation, and platform growth analytics.",
-          stack: [
-            "React 18",
-            "TypeScript",
-            "Vite",
-            "Material-UI 5",
-            "Recharts",
-            "React Query",
-          ],
-          highlights: [
-            "Data-dense administrative views with MUI X Data Grid, Recharts, and virtualized lists.",
-            "Schema-validated moderation forms (React Hook Form + Yup) backed by Firebase Admin.",
-            "Strict CI hygiene with ESLint, Prettier, TypeScript checks, and Husky hooks.",
-          ],
+          name: "Admin Panel",
+          note: "Operations dashboard to verify providers, moderate listings, and track growth metrics with React Query and Recharts.",
+          stack: "React 18 · TypeScript · Vite · MUI",
         },
         {
           id: "web",
-          name: "Public Web & Prosavito AI",
-          tag: "prosavis.com · Firebase Hosting",
-          summary:
-            "Fast public landing experience introducing verified local services, legal/account-deletion compliance flows, and the Prosavito Gemini assistant.",
-          stack: [
-            "HTML5 / CSS3",
-            "JavaScript",
-            "Firebase Hosting",
-            "Firebase Auth",
-            "Gemini API",
-            "reCAPTCHA v3",
-          ],
-          highlights: [
-            "Light & dark WebP marketing assets optimized for high-speed mobile landing.",
-            "App Store & Google Play compliant self-service account deletion workflow.",
-            "Integrated Prosavito AI chatbot answering customer and provider onboarding questions.",
-          ],
+          name: "Web & Prosavito",
+          note: "Fast public landing site on Firebase Hosting with account-deletion compliance and the Prosavito Gemini assistant.",
+          stack: "HTML/CSS · JS · Firebase Hosting · Gemini",
         },
       ],
       screens: [
         {
           id: "home",
-          label: "Discovery",
-          caption: "Home marketplace discovery & verified provider showcase",
+          alt: "Prosavis app home screen",
           lightSrc: "/images/prosavis/1-Inicio.webp",
           darkSrc: "/images/prosavis/1-Dark.webp",
         },
         {
           id: "categories",
-          label: "Categories",
-          caption: "Structured local service categories & quick search",
+          alt: "Prosavis app categories screen",
           lightSrc: "/images/prosavis/3-Categoria.webp",
           darkSrc: "/images/prosavis/3-dark.webp",
         },
         {
           id: "verification",
-          label: "Verification",
-          caption: "Identity & trust verification flow for service providers",
+          alt: "Prosavis verification flow",
           lightSrc: "/images/prosavis/7-verificacion.webp",
           darkSrc: "/images/prosavis/7-dark.webp",
         },
       ],
     },
     mib: {
-      eyebrow: "Interactive Product Demo",
-      title: "MIB — Local-First Personal Finance App",
-      subtitle:
-        "Cross-platform Flutter personal finance manager designed for privacy: 100% local SQLite persistence, biometric lock, manual Google Drive backup, and Spanish voice-to-transaction parsing.",
-      demoBadge: "Interactive Demo · 100% Fictional Data",
-      privacyNote:
-        "Zero real account balances: all demo figures below are synthetic COP sample records.",
-      stack: [
-        "Flutter / Dart",
-        "SQLite (sqflite v4)",
-        "Groq + Gemini 2.0 Flash",
-        "Speech-to-Text (es_CO)",
-        "Google Drive API",
-        "local_auth Biometrics",
-        "fl_chart",
-      ],
-      architectureBullets: [
-        "Offline-first SQLite relational database with versioned schema migrations (v1 → v4) modeling accounts, transactions, transfers, loans, and partial loan payments.",
-        "Dual-LLM voice parser: converts natural Colombian Spanish speech into structured JSON transactions via Groq primary inference with automatic Gemini 2.0 Flash fallback.",
-        "Privacy-by-design: balance masking toggle, device biometric authentication, custom Cobalt/Plum light & dark themes, and user-triggered Google Drive backups.",
-      ],
-      voicePromptLabel: "Try a simulated Spanish voice command:",
-      fallbackToggleLabel: "Simulate Groq rate-limit → Gemini 2.0 Flash fallback",
-      resetLabel: "Reset demo data",
+      title: "MIB v3",
+      meta: "Personal Finance PWA · Expo 57 + Supabase · Latest branch (mib-v3)",
+      summary:
+        "Private mobile-first finance app designed around iOS Liquid Glass, Supabase Auth + MFA TOTP with Postgres RLS, offline pending queue, loans, credit card installments/cashback, Apple Shortcuts, and voice entry.",
+      stack:
+        "Expo 57 · React Native Web · Supabase (MFA/RLS) · Zustand · TanStack Query · Workbox",
+      demoNote: "Interactive preview with fictional generic data",
+      voiceLabel: "Try a voice entry",
+      resetLabel: "Reset",
       tabs: {
         home: "Home",
         accounts: "Accounts",
-        loans: "Loans",
-        voice: "Voice AI",
+        cards: "Card",
+        voice: "Voice",
       },
     },
-    projectsSection: {
-      eyebrow: "Additional Curated Engineering",
-      title: "Desktop AI, Applied ML Research & Audio Pipelines",
-      subtitle:
-        "Focused engineering projects demonstrating systems thinking, local-first AI execution, and clean data workflows.",
-      groqGalleryCaption: {
-        terminal: "Floating glass overlay (Terminal theme) — Whisper STT + token optimization",
-        daylight: "Expanded editor & snippet history (Daylight theme) — Groq punctuation & accent repair",
+    groq: {
+      title: "Groq-Dictation",
+      meta: "Desktop AI App · Rust + Tauri 2 · Latest branch (rust)",
+      summary:
+        "Rebuilt the Electron shell into a native Tauri 2 + Rust workspace. Ships a 200×200 transparent floating bubble with desktop refraction, global F9 hotkey, pure-Rust filtering crate (hallucinations, disfluencies, WCAG contrast), and optional local live preview via Kroko-ASR + GTCRN before Groq Whisper Large v3 finishes.",
+      stack:
+        "Rust (Tauri 2) · dictation-core crate · React 19 · Motion · Kroko-ASR · Whisper · Arch PKGBUILD / NSIS",
+      branchNote: "Click the bubble to cycle states or open its 6-action radial menu.",
+      modes: {
+        idle: "Idle",
+        recording: "Recording",
+        processing: "Polishing",
+        menu: "Radial menu",
       },
-      pdmFlowTitle: "PdM-Manager Predictive Maintenance Pipeline",
-      asrOutputTitle: "Structured JSON + Latency / RTF Output",
-      items: [
-        {
-          id: "groq-dictation",
-          name: "Groq-Dictation",
-          category: "Desktop AI App · Cross-Platform",
-          period: "2026",
-          visibility: "private",
-          visibilityLabel: "Private Repo",
-          summary:
-            "Always-on-top desktop voice dictation utility tailored for Colombian Spanish. Records microphone audio, transcribes with Whisper, repairs punctuation/accents via Groq LLMs, and ships as self-contained native binaries.",
-          engineeringHighlights: [
-            "Built with Electron 42, React 19, TypeScript, and Tailwind CSS v4 featuring a floating glass lens overlay, radial quick menu, and 6 built-in WCAG-checked themes.",
-            "Includes a dedicated token optimizer pipeline (@atjsh/llmlingua-2 + js-tiktoken) and background worker compression.",
-            "Packaged for zero-dependency distribution on Windows (.exe portable & installer) and Linux (AppImage & native Arch .pacman).",
-          ],
-          stack: [
-            "Electron 42",
-            "React 19",
-            "TypeScript",
-            "Tailwind CSS v4",
-            "Groq SDK",
-            "Whisper",
-            "llmlingua-2",
-          ],
-        },
-        {
-          id: "pdm-manager",
-          name: "PdM-Manager",
-          category: "Applied ML Research · UCP & UAO",
-          period: "Apr 2024 – Dec 2025",
-          visibility: "research",
-          visibilityLabel: "Inter-Institutional Research",
-          summary:
-            "Predictive maintenance platform co-developed between Universidad Católica de Pereira and Universidad Autónoma de Occidente to monitor industrial equipment health and anticipate failures with Machine Learning.",
-          engineeringHighlights: [
-            "Designed the relational database schema and contributed actively to core Python software construction and data visualization.",
-            "Engineered synthetic industrial telemetry datasets across multiple generation methodologies to validate and benchmark initial ML failure-prediction models.",
-          ],
-          stack: [
-            "Python",
-            "Machine Learning",
-            "Relational DB Design",
-            "Synthetic Data",
-            "Data Visualization",
-          ],
-        },
-        {
-          id: "asr-gui",
-          name: "ASR GUI — Spanish Speech-to-Text Pipeline",
-          category: "Data & Local Audio AI",
-          period: "Aug 2025",
-          visibility: "public",
-          visibilityLabel: "Public Repo",
-          repoUrl: "https://github.com/camCy/asr_gui_project",
-          summary:
-            "100% offline Spanish audio and video transcription pipeline supporting WAV, MP3, MP4, FLAC, and MKV containers with deterministic audio normalization and structured telemetry outputs.",
-          engineeringHighlights: [
-            "Normalizes heterogeneous media inputs to 16 kHz mono FLAC via FFmpeg before local CTranslate2 / faster-whisper inference (CPU or CUDA/MPS).",
-            "Exports clean transcripts (.txt) alongside structured JSON reports capturing model latency and real-time factor (RTF) benchmarks.",
-          ],
-          stack: [
-            "Python",
-            "Streamlit",
-            "faster-whisper",
-            "CTranslate2",
-            "FFmpeg",
-            "NumPy",
-          ],
-        },
-      ],
+      captionTitle: "Live local preview (Kroko-ASR)",
+      captionText: "Listo el despliegue nativo en Rust con Tauri y atajo global F9.",
+    },
+    otherWork: {
+      pdm: {
+        title: "PdM-Manager",
+        meta: "ML Research · UCP & UAO · 2024 – 2025",
+        summary:
+          "Inter-institutional predictive maintenance tool anticipating industrial equipment failures. I designed the relational database, built Python software, and generated synthetic datasets to test early ML models.",
+        stack: "Python · Machine Learning · SQL · Synthetic Data",
+      },
+      asr: {
+        title: "ASR GUI",
+        meta: "Local Audio Pipeline · Aug 2025 · Public",
+        summary:
+          "Offline Spanish audio/video transcriber (WAV, MP3, MP4, FLAC, MKV). Normalizes media to 16 kHz mono FLAC via FFmpeg and exports TXT plus structured JSON with latency and RTF metrics.",
+        stack: "Python · Streamlit · faster-whisper · CTranslate2 · FFmpeg",
+        repoUrl: "https://github.com/camCy/asr_gui_project",
+        repoLabel: "View on GitHub ↗",
+      },
     },
     experienceSection: {
-      eyebrow: "Background & Credentials",
-      title: "Experience, Education & Technical Stack",
-      educationTitle: "Education & Distinctions",
-      certificationsTitle: "Certifications",
-      skillsTitle: "Verified Technical Stack",
-      languagesTitle: "Languages",
-      items: [
+      label: "Experience",
+      rows: [
         {
-          company: "Prosavis",
-          role: "App Lead Developer",
-          period: "Oct 2025 – Present",
+          period: "Oct 2025 — Now",
           startDate: "2025-10",
-          location: "Colombia · On-site",
-          bullets: [
-            "Led end-to-end Flutter app development (Clean Architecture, BLoC, GoRouter, GetIt), scaling to 1,500+ users (900+ providers, 600+ clients) across Colombia's Coffee Region and Cartago (97 providers).",
-            "Built and maintained the React 18 + TypeScript admin dashboard (Vite, Material-UI, Recharts, React Query) for provider verification and analytics.",
-            "Engineered centralized Firebase/GCP backend services (Cloud Functions v2, Node.js 20, Express, Firestore, Remote Config, App Check, Crashlytics) with security rules and Jest unit tests.",
-          ],
-          stack: ["Flutter", "React", "TypeScript", "Firebase / GCP", "Node.js", "Gemini AI"],
+          role: "App Lead Developer",
+          company: "Prosavis",
+          location: "Colombia",
+          summary:
+            "Own mobile (Flutter), admin dashboard (React/TS), and Firebase/GCP backend for a marketplace serving 1,500+ users.",
         },
         {
-          company: "Total Report (JW Project House)",
-          role: "Software & Data Implementation Engineer",
-          period: "May 2024 – Sep 2025",
+          period: "May 2024 — Sep 2025",
           startDate: "2024-05",
-          endDate: "2025-09",
-          location: "Bogotá, Colombia · Remote",
-          bullets: [
-            "Led multi-source ETL implementations with Microsoft SQL Server and cloud infrastructure to deliver reliable analytical datasets for enterprise clients.",
-            "Administered AWS and Windows/Linux server environments covering deployments, updates, network security, and uptime.",
-            "Authored technical process documentation and contributed directly to ISO 27001 compliance alongside client onboarding and technical training.",
-          ],
-          stack: ["SQL Server", "ETL", "AWS", "Windows / Linux Server", "ISO 27001"],
+          role: "Software & Data Implementation Engineer",
+          company: "Total Report (JW Project House)",
+          location: "Bogotá · Remote",
+          summary:
+            "Led multi-source Microsoft SQL Server ETL pipelines, administered AWS and Windows/Linux servers, trained clients, and supported ISO 27001 docs.",
         },
         {
-          company: "Universidad Católica de Pereira",
-          role: "Machine Learning Research Resident",
-          period: "Apr 2024 – Dec 2025",
+          period: "Apr 2024 — Dec 2025",
           startDate: "2024-04",
-          endDate: "2025-12",
-          location: "Pereira, Colombia",
-          bullets: [
-            "Co-developed PdM-Manager (UCP & UAO), contributing relational database design and Python software engineering.",
-            "Generated synthetic industrial datasets using multiple methodologies to validate initial ML predictive maintenance models.",
-          ],
-          stack: ["Python", "Machine Learning", "SQL", "Synthetic Data"],
+          role: "ML Research Resident",
+          company: "Universidad Católica de Pereira",
+          location: "Pereira",
+          summary:
+            "Co-built PdM-Manager (UCP & UAO): relational schema design, Python tooling, and synthetic datasets for predictive maintenance models.",
         },
       ],
       education: {
         degree: "B.S. in Systems and Telecommunications Engineering",
-        institution: "Universidad Católica de Pereira",
-        period: "Jan 2021 – Nov 2025",
-        location: "Pereira, Colombia",
-        highlights: [
-          "Two-time Academic Tutor in Programming Methodology.",
-          "Represented UCP in two National Competitive Programming Marathons (XXXVII & XXXVIII ACIS/REDIS) with the Coders team.",
-          "Developed an NLP sentiment analysis academic project.",
-        ],
+        school: "Universidad Católica de Pereira",
+        period: "2021 — 2025",
+        note: "2× Academic Tutor (Programming Methodology) · 2× National Competitive Programming Marathon competitor (ACIS/REDIS, Coders team).",
       },
       certifications: [
-        "Career Essentials in System Administration — Microsoft & LinkedIn (Jun 2024)",
+        "Career Essentials in System Administration — Microsoft & LinkedIn (2024)",
         "SCRUM Foundation Professional Certification — CertiProf",
         "Introduction to Professional Skills in Data Analysis — LinkedIn Learning",
         "Introduction to Network Design — SENA",
       ],
-      skills: [
-        {
-          category: "Languages",
-          items: ["TypeScript", "JavaScript", "Python", "Dart", "SQL", "Java", "C++", "Bash"],
-        },
-        {
-          category: "Frontend & Mobile",
-          items: ["React", "Next.js", "Astro", "Angular", "Flutter", "Electron", "Tailwind CSS", "Material-UI"],
-        },
-        {
-          category: "Backend & Cloud",
-          items: ["Node.js", "Express", "FastAPI", "Firebase (Functions v2, Firestore)", "Google Cloud (GCP)", "AWS", "REST APIs"],
-        },
-        {
-          category: "Data & AI / ML",
-          items: ["ETL Pipelines", "SQL Server", "MySQL", "SQLite", "Supabase", "Power BI", "Machine Learning", "NLP", "Gemini / Groq / Whisper"],
-        },
-        {
-          category: "DevOps & Quality",
-          items: ["Linux / Windows Server", "Git / GitHub Actions", "Jest", "Vitest", "Clean Architecture", "Scrum", "ISO 27001"],
-        },
-      ],
-      languages: ["Spanish — Native", "English — B2 (Upper Intermediate)"],
+      stackLine:
+        "TypeScript · Rust · Python · Dart · SQL · React · Expo · Flutter · Tauri 2 · Astro · Node.js · Firebase/GCP · Supabase · AWS · SQL Server · Linux",
+      languages: "Spanish (Native) · English (B2)",
     },
-    contactSection: {
-      eyebrow: "Get in Touch",
-      title: "Ready for Mid-Level Full Stack, Software or Data Engineering Roles",
-      subtitle:
-        "Available for remote opportunities across LATAM and US/Global teams, or hybrid roles in Colombia.",
-      copyEmail: "Copy Email",
-      copiedEmail: "Email Copied",
-      downloadEn: "ATS CV (English PDF)",
-      downloadEs: "ATS CV (Spanish PDF)",
-      aiReadableNote: "AI-readable dossier available at",
-      footerCopyright: "Camilo Castañeda Yepes · Built with Astro 5 + React Islands",
+    footer: {
+      heading: "Let's talk.",
+      copyEmail: "Copy email",
+      copiedEmail: "Copied",
+      cvEn: "CV (EN)",
+      cvEs: "CV (ES)",
+      meta: "Camilo Castañeda Yepes · Built with Astro 5",
     },
   },
 
@@ -581,402 +335,188 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
     alternateLabel: "EN",
     cvPdfPath: "/cv/Camilo_Castaneda_Yepes_CV_ES.pdf",
     seo: {
-      title:
-        "Camilo Castañeda Yepes — Ingeniero de Sistemas y Telecomunicaciones | Software, Full Stack y Datos",
+      title: "Camilo Castañeda Yepes — Ingeniero de Sistemas y Telecomunicaciones",
       description:
-        "Portafolio de Camilo Castañeda Yepes, Ingeniero de Sistemas y Telecomunicaciones (Mid-level). App Lead Developer en Prosavis (1,500+ usuarios), desarrollo Full Stack TypeScript/React/Flutter, Firebase/GCP, ETL con SQL Server/AWS e IA aplicada.",
+        "Ingeniero de Sistemas y Telecomunicaciones construyendo apps móviles, web, backends en la nube y herramientas de IA en Rust y Python. App Lead Developer en Prosavis.",
     },
     nav: {
       work: "Proyectos",
-      prosavis: "Prosavis",
-      mib: "Demo MIB",
-      projects: "Ingeniería",
-      experience: "Experiencia",
+      about: "Experiencia",
       contact: "Contacto",
-      cv: "CV ATS",
-      skipToContent: "Saltar al contenido principal",
-      themeToggleLabel: "Cambiar entre tema claro y oscuro",
+      resume: "CV",
+      skipToContent: "Saltar al contenido",
+      themeToggleLabel: "Cambiar entre modo claro y oscuro",
     },
     hero: {
-      availability: "Disponible Remoto e Híbrido · Mid-level",
-      degreeBadge: "Ingeniero de Sistemas y Telecomunicaciones",
+      greeting: "Pereira, Colombia · Remoto / Híbrido",
       name: "Camilo Castañeda Yepes",
-      headline: "Ingeniería de Software, Full Stack y Datos / Cloud",
-      thesis:
-        "Diseño y llevo a producción aplicaciones móviles y web, backends en la nube y pipelines ETL. Actualmente lidero el desarrollo en Prosavis (1,500+ usuarios en Android e iOS), con experiencia previa remota implementando sistemas SQL Server y AWS bajo ISO 27001.",
-      primaryCta: "Descargar CV ATS (ES)",
-      secondaryCta: "Ver Arquitectura",
-      metrics: [
-        { value: "2.5+ años", label: "Industria e Investigación" },
-        { value: "1,500+", label: "Usuarios en Prosavis" },
-        { value: "ISO 27001", label: "Seguridad y Operación Cloud" },
-      ],
-      pillarTitle: "Foco Técnico Principal",
-      pillars: [
-        {
-          id: "fullstack",
-          label: "01 · Móvil y Web",
-          title: "Entrega Full Stack en Producción",
-          detail:
-            "Flutter (Clean Architecture, BLoC, GoRouter), React 18/19, TypeScript, Next.js y aplicaciones de escritorio con Electron.",
-          stack: ["TypeScript", "React", "Flutter", "Dart", "Tailwind CSS"],
-        },
-        {
-          id: "cloud",
-          label: "02 · Cloud y Datos",
-          title: "Backends Serverless y Pipelines ETL",
-          detail:
-            "Firebase Cloud Functions v2 (Node.js/Express), reglas de seguridad Firestore, GCP, AWS y ETL multifuente con SQL Server.",
-          stack: ["Node.js", "Firebase/GCP", "AWS", "SQL Server", "SQLite"],
-        },
-        {
-          id: "ai",
-          label: "03 · IA Aplicada",
-          title: "Flujos LLM y Voz Prácticos",
-          detail:
-            "Integración de Gemini AI en producción, orquestación Groq + fallback Gemini, ASR local con faster-whisper y ML predictivo.",
-          stack: ["Python", "Gemini", "Groq", "Whisper", "FastAPI"],
-        },
-      ],
+      role: "Ingeniero de Sistemas y Telecomunicaciones — construyo software móvil, web, datos e IA.",
+      bio: "App Lead Developer en Prosavis (1,500+ usuarios). Antes lideré pipelines ETL en SQL Server y operación AWS bajo ISO 27001. Trabajo cómodo entre Flutter, React/TypeScript, Firebase/GCP, Rust y Python.",
+      ctaResume: "CV (PDF)",
+      ctaWork: "Ver proyectos",
     },
+    workLabel: "Proyectos",
     prosavis: {
-      eyebrow: "Sistema en Producción — Caso Destacado",
-      title: "Prosavis — Plataforma Multiplataforma de Servicios Locales",
-      subtitle:
-        "Liderazgo técnico de punta a punta como App Lead Developer en la app móvil Flutter, backend serverless en Firebase/GCP, panel administrativo en React + TypeScript y portal web.",
-      rolePeriod: "App Lead Developer · Oct 2025 – Actualidad",
+      title: "Prosavis",
+      meta: "App Lead Developer · Oct 2025 – Actualidad · Producción",
+      summary:
+        "Plataforma de servicios locales en Android, iOS y Web. Lidero la app en Flutter, el panel administrativo en React, el backend en Firebase Cloud Functions v2 y la integración con Gemini AI.",
+      stats: "1,500+ usuarios · 900+ prestadores · 600+ clientes · 97 en Cartago",
       liveUrl: "https://www.prosavis.com",
-      liveLabel: "Visitar prosavis.com",
-      storesNote: "Publicada en Google Play y Apple App Store (Colombia)",
-      metrics: [
-        { value: "1,500+", label: "Usuarios Totales" },
-        { value: "900+", label: "Prestadores" },
-        { value: "600+", label: "Clientes" },
-        { value: "97", label: "Prestadores en Cartago" },
-      ],
-      explorerHeading: "Explorador Interactivo de Arquitectura (4 Capas)",
-      screensHeading: "Vistas Públicas de la App en Producción",
+      liveLabel: "prosavis.com ↗",
       layers: [
         {
           id: "mobile",
-          name: "App Móvil Flutter",
-          tag: "Android e iOS · Clean Architecture",
-          summary:
-            "Clean Architecture en tres capas (Presentation, Domain, Data) con manejo de estado BLoC, navegación con GoRouter e inyección de dependencias con GetIt.",
-          stack: [
-            "Flutter / Dart",
-            "flutter_bloc",
-            "GoRouter",
-            "GetIt",
-            "Gemini AI",
-            "Remote Config",
-          ],
-          highlights: [
-            "Sistema remoto de actualizaciones obligatorias y opcionales gobernado desde Firebase Remote Config.",
-            "Inicio de sesión con Google y Apple, geolocalización, Crashlytics, App Check y telemetría de rendimiento.",
-            "Asistencia conversacional integrada con Gemini AI para orientar a clientes dentro de la app.",
-          ],
+          name: "App Flutter",
+          note: "Clean Architecture, BLoC, GoRouter, GetIt, Google/Apple Sign-In, actualizaciones vía Remote Config y chat con Gemini AI.",
+          stack: "Flutter · Dart · BLoC · Firebase",
         },
         {
           id: "backend",
-          name: "Backend Centralizado Firebase / GCP",
-          tag: "Cloud Functions v2 · Node.js 20",
-          summary:
-            "Backend serverless compartido entre la app Flutter y el panel React, respaldado por reglas estrictas en Firestore/Storage y pruebas unitarias.",
-          stack: [
-            "TypeScript",
-            "Node.js 20",
-            "Cloud Functions v2",
-            "Express",
-            "Firestore",
-            "Jest",
-          ],
-          highlights: [
-            "Funciones modulares para sincronización de usuarios, referidos, cálculo de puntajes de calidad, verificaciones y limpieza programada.",
-            "Capa HTTP reforzada con Helmet, CORS, rate-limit y validaciones de entrada.",
-            "Pruebas unitarias en Jest para lógica de calificación y guardas de seguridad.",
-          ],
+          name: "Cloud Functions v2",
+          note: "API compartida en Node.js 20 + Express para auth, referidos, puntajes de calidad, verificaciones, reglas de seguridad y pruebas Jest.",
+          stack: "TypeScript · Node.js 20 · Firestore · Jest",
         },
         {
           id: "panel",
-          name: "Panel Administrativo React",
-          tag: "React 18 + TypeScript · Vite",
-          summary:
-            "Centro operativo para administración de usuarios, validación documental de prestadores, moderación de servicios y analítica de crecimiento.",
-          stack: [
-            "React 18",
-            "TypeScript",
-            "Vite",
-            "Material-UI 5",
-            "Recharts",
-            "React Query",
-          ],
-          highlights: [
-            "Tablas y gráficos operativos con MUI X Data Grid, Recharts y listas virtualizadas.",
-            "Formularios validados (React Hook Form + Yup) integrados con Firebase Admin.",
-            "Control de calidad continuo con ESLint, Prettier, TypeScript estricto y Husky.",
-          ],
+          name: "Panel Admin",
+          note: "Consola operativa para verificar prestadores, moderar servicios y seguir métricas con React Query y Recharts.",
+          stack: "React 18 · TypeScript · Vite · MUI",
         },
         {
           id: "web",
-          name: "Web Pública y Prosavito AI",
-          tag: "prosavis.com · Firebase Hosting",
-          summary:
-            "Landing pública optimizada para conversión de clientes y prestadores, cumplimiento de políticas de tiendas y chatbot Prosavito con Gemini.",
-          stack: [
-            "HTML5 / CSS3",
-            "JavaScript",
-            "Firebase Hosting",
-            "Firebase Auth",
-            "Gemini API",
-            "reCAPTCHA v3",
-          ],
-          highlights: [
-            "Recursos WebP optimizados en modo claro y oscuro para carga instantánea en móviles.",
-            "Flujo autenticado de eliminación de cuenta conforme a requisitos de Apple y Google Play.",
-            "Chatbot Prosavito con Gemini API para resolver dudas de registro y uso.",
-          ],
+          name: "Web y Prosavito",
+          note: "Landing pública en Firebase Hosting con flujo de eliminación de cuenta y el asistente Prosavito con Gemini.",
+          stack: "HTML/CSS · JS · Firebase Hosting · Gemini",
         },
       ],
       screens: [
         {
           id: "home",
-          label: "Inicio",
-          caption: "Descubrimiento de servicios locales y profesionales verificados",
+          alt: "Pantalla principal de Prosavis",
           lightSrc: "/images/prosavis/1-Inicio.webp",
           darkSrc: "/images/prosavis/1-Dark.webp",
         },
         {
           id: "categories",
-          label: "Categorías",
-          caption: "Exploración estructurada por categoría y búsqueda ágil",
+          alt: "Categorías de servicios en Prosavis",
           lightSrc: "/images/prosavis/3-Categoria.webp",
           darkSrc: "/images/prosavis/3-dark.webp",
         },
         {
           id: "verification",
-          label: "Verificación",
-          caption: "Flujo de validación de identidad y confianza para prestadores",
+          alt: "Flujo de verificación de Prosavis",
           lightSrc: "/images/prosavis/7-verificacion.webp",
           darkSrc: "/images/prosavis/7-dark.webp",
         },
       ],
     },
     mib: {
-      eyebrow: "Demo Interactiva de Producto",
-      title: "MIB — App de Finanzas Personales (Local-First)",
-      subtitle:
-        "Aplicación multiplataforma en Flutter diseñada para privacidad real: persistencia local en SQLite, bloqueo biométrico, respaldo manual en Google Drive y registro de gastos por voz en español.",
-      demoBadge: "Demo Interactiva · Datos 100% Ficticios",
-      privacyNote:
-        "Sin datos financieros reales: todas las cifras de esta simulación son ejemplos sintéticos en COP.",
-      stack: [
-        "Flutter / Dart",
-        "SQLite (sqflite v4)",
-        "Groq + Gemini 2.0 Flash",
-        "Speech-to-Text (es_CO)",
-        "Google Drive API",
-        "Biometría (local_auth)",
-        "fl_chart",
-      ],
-      architectureBullets: [
-        "Base de datos SQLite local-first con migraciones versionadas (v1 → v4) que modelan cuentas, ingresos, egresos, transferencias, préstamos y abonos.",
-        "Parser de voz con doble LLM: transforma comandos hablados en español colombiano a JSON estructurado usando Groq como motor principal con fallback automático a Gemini 2.0 Flash.",
-        "Privacidad desde el diseño: ocultamiento rápido de saldos, autenticación biométrica, temas claro/oscuro (Cobalto / Ciruela) y respaldos controlados por el usuario en Google Drive.",
-      ],
-      voicePromptLabel: "Prueba un comando de voz simulado en español:",
-      fallbackToggleLabel: "Simular límite de Groq → fallback a Gemini 2.0 Flash",
-      resetLabel: "Reiniciar demo",
+      title: "MIB v3",
+      meta: "PWA de Finanzas Personales · Expo 57 + Supabase · Última rama (mib-v3)",
+      summary:
+        "App privada mobile-first con estética Liquid Glass, Supabase Auth + MFA TOTP con Postgres RLS, cola offline de sincronización, préstamos, módulo de tarjetas de crédito (cuotas y cashback), Apple Shortcuts y registro por voz.",
+      stack:
+        "Expo 57 · React Native Web · Supabase (MFA/RLS) · Zustand · TanStack Query · Workbox",
+      demoNote: "Vista previa interactiva con datos genéricos ficticios",
+      voiceLabel: "Probar registro por voz",
+      resetLabel: "Reiniciar",
       tabs: {
         home: "Inicio",
         accounts: "Cuentas",
-        loans: "Préstamos",
-        voice: "Voz IA",
+        cards: "Tarjeta",
+        voice: "Voz",
       },
     },
-    projectsSection: {
-      eyebrow: "Otros Proyectos Seleccionados",
-      title: "IA de Escritorio, Investigación en ML y Pipelines de Audio",
-      subtitle:
-        "Proyectos enfocados en arquitectura limpia, ejecución local de IA y procesamiento estructurado de datos.",
-      groqGalleryCaption: {
-        terminal: "Overlay flotante cristalino (tema Terminal) — Whisper STT y optimización de tokens",
-        daylight: "Editor expandido e historial de snippets (tema Daylight) — corrección de tildes y puntuación con Groq",
+    groq: {
+      title: "Groq-Dictation",
+      meta: "App de Escritorio IA · Rust + Tauri 2 · Última rama (rust)",
+      summary:
+        "Migrada de Electron a un workspace nativo en Tauri 2 + Rust. Incluye una burbuja flotante transparente de 200×200 con refracción de escritorio, atajo global F9, crate puro en Rust (filtro de alucinaciones, muletillas y contraste WCAG) y vista previa local en vivo con Kroko-ASR + GTCRN antes del pulido final con Whisper Large v3.",
+      stack:
+        "Rust (Tauri 2) · crate dictation-core · React 19 · Motion · Kroko-ASR · Whisper · Arch PKGBUILD / NSIS",
+      branchNote: "Haz clic en la burbuja para cambiar de estado o abrir su menú radial de 6 acciones.",
+      modes: {
+        idle: "Reposo",
+        recording: "Grabando",
+        processing: "Puliendo",
+        menu: "Menú radial",
       },
-      pdmFlowTitle: "Flujo de Mantenimiento Predictivo — PdM-Manager",
-      asrOutputTitle: "Salida JSON Estructurada + Métricas de Latencia / RTF",
-      items: [
-        {
-          id: "groq-dictation",
-          name: "Groq-Dictation",
-          category: "App de Escritorio con IA · Multiplataforma",
-          period: "2026",
-          visibility: "private",
-          visibilityLabel: "Repo Privado",
-          summary:
-            "Aplicación de escritorio siempre encima para dictado por voz en español colombiano. Graba desde el micrófono, transcribe con Whisper, corrige puntuación y tildes con LLM en Groq y se distribuye en binarios nativos.",
-          engineeringHighlights: [
-            "Construida con Electron 42, React 19, TypeScript y Tailwind CSS v4 con overlay glass, menú radial rápido y 6 temas con validación de contraste.",
-            "Incorpora optimizador de tokens (@atjsh/llmlingua-2 + js-tiktoken) y compresión en worker dedicado.",
-            "Empaquetada sin dependencias externas para Windows (.exe portable e instalador) y Linux (AppImage y paquete nativo .pacman).",
-          ],
-          stack: [
-            "Electron 42",
-            "React 19",
-            "TypeScript",
-            "Tailwind CSS v4",
-            "Groq SDK",
-            "Whisper",
-            "llmlingua-2",
-          ],
-        },
-        {
-          id: "pdm-manager",
-          name: "PdM-Manager",
-          category: "Investigación en ML · UCP y UAO",
-          period: "Abr 2024 – Dic 2025",
-          visibility: "research",
-          visibilityLabel: "Investigación Interinstitucional",
-          summary:
-            "Plataforma de mantenimiento predictivo codesarrollada entre la Universidad Católica de Pereira y la Universidad Autónoma de Occidente para anticipar fallas industriales mediante Machine Learning.",
-          engineeringHighlights: [
-            "Participé en el diseño de la base de datos relacional y en la construcción del software en Python para análisis y visualización.",
-            "Generé conjuntos de datos sintéticos industriales con distintas metodologías para validar y comparar los modelos iniciales de ML.",
-          ],
-          stack: [
-            "Python",
-            "Machine Learning",
-            "Diseño de BD Relacional",
-            "Datos Sintéticos",
-            "Visualización de Datos",
-          ],
-        },
-        {
-          id: "asr-gui",
-          name: "ASR GUI — Pipeline de Transcripción Audio a Texto",
-          category: "Datos e IA Local de Audio",
-          period: "Ago 2025",
-          visibility: "public",
-          visibilityLabel: "Repo Público",
-          repoUrl: "https://github.com/camCy/asr_gui_project",
-          summary:
-            "Pipeline 100% local para transcripción de audio y video en español compatible con WAV, MP3, MP4, FLAC y MKV, con normalización determinista y métricas de rendimiento.",
-          engineeringHighlights: [
-            "Normaliza entradas heterogéneas a FLAC mono 16 kHz mediante FFmpeg antes de ejecutar faster-whisper / CTranslate2 en CPU o GPU.",
-            "Exporta texto limpio (.txt) junto con JSON estructurado que registra latencia y factor en tiempo real (RTF).",
-          ],
-          stack: [
-            "Python",
-            "Streamlit",
-            "faster-whisper",
-            "CTranslate2",
-            "FFmpeg",
-            "NumPy",
-          ],
-        },
-      ],
+      captionTitle: "Vista previa local (Kroko-ASR)",
+      captionText: "Listo el despliegue nativo en Rust con Tauri y atajo global F9.",
+    },
+    otherWork: {
+      pdm: {
+        title: "PdM-Manager",
+        meta: "Investigación ML · UCP y UAO · 2024 – 2025",
+        summary:
+          "Herramienta interinstitucional de mantenimiento predictivo para anticipar fallas industriales. Diseñé la base de datos relacional, construí software en Python y generé datos sintéticos para validar modelos iniciales de ML.",
+        stack: "Python · Machine Learning · SQL · Datos Sintéticos",
+      },
+      asr: {
+        title: "ASR GUI",
+        meta: "Pipeline Local de Audio · Ago 2025 · Público",
+        summary:
+          "Transcriptor local en español para audio y video (WAV, MP3, MP4, FLAC, MKV). Normaliza a FLAC mono 16 kHz con FFmpeg y exporta TXT más JSON estructurado con latencia y RTF.",
+        stack: "Python · Streamlit · faster-whisper · CTranslate2 · FFmpeg",
+        repoUrl: "https://github.com/camCy/asr_gui_project",
+        repoLabel: "Ver en GitHub ↗",
+      },
     },
     experienceSection: {
-      eyebrow: "Trayectoria y Credenciales",
-      title: "Experiencia, Educación y Stack Técnico",
-      educationTitle: "Formación y Reconocimientos",
-      certificationsTitle: "Certificaciones",
-      skillsTitle: "Stack Técnico Verificado",
-      languagesTitle: "Idiomas",
-      items: [
+      label: "Experiencia",
+      rows: [
         {
-          company: "Prosavis",
-          role: "App Lead Developer",
-          period: "Oct 2025 – Actualidad",
+          period: "Oct 2025 — Hoy",
           startDate: "2025-10",
-          location: "Colombia · Presencial",
-          bullets: [
-            "Lideré el desarrollo y despliegue de la app móvil Flutter (Clean Architecture, BLoC, GoRouter, GetIt), escalando a 1,500+ usuarios (900+ prestadores y 600+ clientes) en el Eje Cafetero y Cartago (97 prestadores).",
-            "Construí y mantuve el panel administrativo en React 18 + TypeScript (Vite, Material-UI, Recharts, React Query) para verificación de prestadores y analítica.",
-            "Implementé servicios backend en Firebase/GCP (Cloud Functions v2, Node.js 20, Express, Firestore, Remote Config, App Check, Crashlytics) con reglas de seguridad y pruebas en Jest.",
-          ],
-          stack: ["Flutter", "React", "TypeScript", "Firebase / GCP", "Node.js", "Gemini AI"],
+          role: "App Lead Developer",
+          company: "Prosavis",
+          location: "Colombia",
+          summary:
+            "Lidero la app móvil (Flutter), panel administrativo (React/TS) y backend Firebase/GCP para 1,500+ usuarios.",
         },
         {
-          company: "Total Report (JW Project House)",
-          role: "Desarrollador e Ingeniero Implementador",
-          period: "May 2024 – Sep 2025",
+          period: "May 2024 — Sep 2025",
           startDate: "2024-05",
-          endDate: "2025-09",
-          location: "Bogotá, Colombia · Remoto",
-          bullets: [
-            "Lideré implementaciones ETL multifuente con Microsoft SQL Server e infraestructura cloud, entregando conjuntos analíticos confiables a clientes empresariales.",
-            "Administré servidores AWS y entornos Windows/Linux gestionando despliegues, actualizaciones, seguridad de red y continuidad operativa.",
-            "Documenté procesos técnicos, contribuí al cumplimiento ISO 27001 y lideré capacitación y mesa de ayuda técnica a clientes.",
-          ],
-          stack: ["SQL Server", "ETL", "AWS", "Servidores Windows / Linux", "ISO 27001"],
+          role: "Desarrollador e Ingeniero Implementador",
+          company: "Total Report (JW Project House)",
+          location: "Bogotá · Remoto",
+          summary:
+            "Lideré pipelines ETL multifuente con Microsoft SQL Server, administré servidores AWS y Windows/Linux, capacité clientes y apoyé ISO 27001.",
         },
         {
-          company: "Universidad Católica de Pereira",
-          role: "Residente en Línea de Investigación (Machine Learning)",
-          period: "Abr 2024 – Dic 2025",
+          period: "Abr 2024 — Dic 2025",
           startDate: "2024-04",
-          endDate: "2025-12",
-          location: "Pereira, Colombia",
-          bullets: [
-            "Codesarrollé PdM-Manager (UCP y UAO), aportando en el diseño de bases de datos relacionales y construcción del software en Python.",
-            "Generé datos sintéticos industriales con diversas metodologías para validar modelos iniciales de mantenimiento predictivo con ML.",
-          ],
-          stack: ["Python", "Machine Learning", "SQL", "Datos Sintéticos"],
+          role: "Residente de Investigación ML",
+          company: "Universidad Católica de Pereira",
+          location: "Pereira",
+          summary:
+            "Codesarrollé PdM-Manager (UCP y UAO): diseño relacional, software en Python y datos sintéticos para mantenimiento predictivo.",
         },
       ],
       education: {
         degree: "Ingeniero de Sistemas y Telecomunicaciones",
-        institution: "Universidad Católica de Pereira",
-        period: "Ene 2021 – Nov 2025",
-        location: "Pereira, Colombia",
-        highlights: [
-          "Monitor académico en dos ocasiones de Metodología de la Programación.",
-          "Representante de la UCP en dos Maratones Nacionales de Programación Competitiva (XXXVII y XXXVIII ACIS/REDIS) con el semillero Coders.",
-          "Proyecto académico de análisis de sentimientos con Procesamiento de Lenguaje Natural (NLP).",
-        ],
+        school: "Universidad Católica de Pereira",
+        period: "2021 — 2025",
+        note: "2× Monitor académico (Metodología de la Programación) · 2× Maratón Nacional de Programación Competitiva (ACIS/REDIS, semillero Coders).",
       },
       certifications: [
-        "Fundamentos de la carrera de Administración de Sistemas — Microsoft y LinkedIn (Jun 2024)",
+        "Fundamentos de Administración de Sistemas — Microsoft y LinkedIn (2024)",
         "SCRUM Foundation Professional Certification — CertiProf",
         "Introduction to Professional Skills in Data Analysis — LinkedIn Learning",
         "Introducción al Diseño de Redes — SENA",
       ],
-      skills: [
-        {
-          category: "Lenguajes",
-          items: ["TypeScript", "JavaScript", "Python", "Dart", "SQL", "Java", "C++", "Bash"],
-        },
-        {
-          category: "Frontend y Móvil",
-          items: ["React", "Next.js", "Astro", "Angular", "Flutter", "Electron", "Tailwind CSS", "Material-UI"],
-        },
-        {
-          category: "Backend y Cloud",
-          items: ["Node.js", "Express", "FastAPI", "Firebase (Functions v2, Firestore)", "Google Cloud (GCP)", "AWS", "REST APIs"],
-        },
-        {
-          category: "Datos e IA / ML",
-          items: ["Pipelines ETL", "SQL Server", "MySQL", "SQLite", "Supabase", "Power BI", "Machine Learning", "NLP", "Gemini / Groq / Whisper"],
-        },
-        {
-          category: "DevOps y Calidad",
-          items: ["Servidores Linux / Windows", "Git / GitHub Actions", "Jest", "Vitest", "Clean Architecture", "Scrum", "ISO 27001"],
-        },
-      ],
-      languages: ["Español — Nativo", "Inglés — B2 (Intermedio Alto)"],
+      stackLine:
+        "TypeScript · Rust · Python · Dart · SQL · React · Expo · Flutter · Tauri 2 · Astro · Node.js · Firebase/GCP · Supabase · AWS · SQL Server · Linux",
+      languages: "Español (Nativo) · Inglés (B2)",
     },
-    contactSection: {
-      eyebrow: "Contacto",
-      title: "Disponible para Roles Mid-Level en Full Stack, Software o Ingeniería de Datos",
-      subtitle:
-        "Abierto a oportunidades remotas para equipos en LATAM y EE. UU./Global, o modalidad híbrida en Colombia.",
-      copyEmail: "Copiar Correo",
-      copiedEmail: "Correo Copiado",
-      downloadEn: "CV ATS (Inglés PDF)",
-      downloadEs: "CV ATS (Español PDF)",
-      aiReadableNote: "Dossier optimizado para IAs disponible en",
-      footerCopyright: "Camilo Castañeda Yepes · Construido con Astro 5 + React Islands",
+    footer: {
+      heading: "Hablemos.",
+      copyEmail: "Copiar correo",
+      copiedEmail: "Copiado",
+      cvEn: "CV (EN)",
+      cvEs: "CV (ES)",
+      meta: "Camilo Castañeda Yepes · Construido con Astro 5",
     },
   },
 };

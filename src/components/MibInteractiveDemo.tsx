@@ -1,29 +1,29 @@
 import { useMemo, useState } from "react";
 import {
+  CreditCard,
   Eye,
   EyeOff,
-  Handshake,
   Home,
   Mic,
   Moon,
   RotateCcw,
-  ShieldCheck,
   Sun,
   Wallet,
 } from "lucide-react";
 import type { Locale, PortfolioContent } from "../data/portfolio";
 import {
+  DEMO_CREDIT_CARD,
   INITIAL_ACCOUNTS,
-  INITIAL_LOANS,
   INITIAL_TRANSACTIONS,
-  VOICE_PRESETS,
-  applyVoicePreset,
+  VOICE_SAMPLES,
+  applyVoiceSample,
+  cardUtilizationPct,
   computeFlowSummary,
   computeTotalBalance,
   formatCop,
   type DemoAccount,
   type DemoTransaction,
-  type VoicePreset,
+  type VoiceSample,
 } from "../lib/mibSimulator";
 
 interface Props {
@@ -31,165 +31,112 @@ interface Props {
   locale: Locale;
 }
 
-type TabId = "home" | "accounts" | "loans" | "voice";
+type Tab = "home" | "accounts" | "cards" | "voice";
 
 export default function MibInteractiveDemo({ content, locale }: Props) {
   const [accounts, setAccounts] = useState<DemoAccount[]>(INITIAL_ACCOUNTS);
   const [transactions, setTransactions] =
     useState<DemoTransaction[]>(INITIAL_TRANSACTIONS);
-  const [activeTab, setActiveTab] = useState<TabId>("home");
-  const [balanceVisible, setBalanceVisible] = useState(true);
-  const [phoneDark, setPhoneDark] = useState(false);
-  const [simulateFallback, setSimulateFallback] = useState(false);
-  const [lastVoiceLog, setLastVoiceLog] = useState<{
-    utterance: string;
-    engine: string;
-    latencyMs: number;
-    jsonPayload: Record<string, string | number>;
-  } | null>(null);
+  const [tab, setTab] = useState<Tab>("home");
+  const [showBalance, setShowBalance] = useState(true);
+  const [isDark, setIsDark] = useState(false);
+  const [lastPhrase, setLastPhrase] = useState<string | null>(null);
 
-  const totalBalance = useMemo(() => computeTotalBalance(accounts), [accounts]);
+  const total = useMemo(() => computeTotalBalance(accounts), [accounts]);
   const flow = useMemo(() => computeFlowSummary(transactions), [transactions]);
+  const util = cardUtilizationPct(DEMO_CREDIT_CARD);
 
-  const handleRunVoice = (preset: VoicePreset) => {
-    const result = applyVoicePreset(
-      accounts,
-      transactions,
-      preset,
-      simulateFallback
-    );
-    setAccounts(result.accounts);
-    setTransactions(result.transactions);
-    setLastVoiceLog({
-      utterance: preset.utterance,
-      engine: result.engine,
-      latencyMs: result.latencyMs,
-      jsonPayload: result.jsonPayload,
-    });
-    setActiveTab("voice");
-  };
-
-  const handleReset = () => {
-    setAccounts(INITIAL_ACCOUNTS);
-    setTransactions(INITIAL_TRANSACTIONS);
-    setLastVoiceLog(null);
-  };
-
-  // Exact MIB colors from lib/core/app_theme.dart
-  const phoneTheme = phoneDark
+  // Exact tokens from MIB mib-v3/src/theme/tokens.ts
+  const p = isDark
     ? {
-        bg: "#1A1A1D",
-        card: "#3B1C32",
-        appBar: "#3B1C32",
-        primary: "#6A1E55",
-        accent: "#A64D79",
-        text: "#FFFFFF",
-        muted: "#E2E8F0",
-        border: "#6A1E55",
-        balanceGrad: "linear-gradient(135deg, #6A1E55 0%, #3B1C32 100%)",
+        bg: "#000000",
+        card: "#151412",
+        raised: "#22201D",
+        primary: "#9AB884",
+        accent: "#82A86E",
+        error: "#D4756D",
+        text: "#F2EFEA",
+        muted: "#AEA79E",
+        border: "rgba(242, 239, 234, 0.12)",
+        glass: "rgba(28, 27, 25, 0.72)",
       }
     : {
-        bg: "#F8F9FF",
-        card: "#FFFFFF",
-        appBar: "#0404E2",
-        primary: "#0404E2",
-        accent: "#4040FB",
-        text: "#1E293B",
-        muted: "#64748B",
-        border: "#E2E8F0",
-        balanceGrad: "linear-gradient(135deg, #0404E2 0%, #4040FB 100%)",
+        bg: "#EAE6E3",
+        card: "#F5F2EF",
+        raised: "#E2DDD8",
+        primary: "#4A593D",
+        accent: "#2B663A",
+        error: "#9E3B33",
+        text: "#2B2520",
+        muted: "#6D6358",
+        border: "rgba(43, 37, 32, 0.11)",
+        glass: "rgba(245, 242, 239, 0.78)",
       };
 
-  const donutRadius = 32;
-  const donutCircumference = 2 * Math.PI * donutRadius;
-  const incomeStroke = (flow.incomePercent / 100) * donutCircumference;
+  const r = 26;
+  const circ = 2 * Math.PI * r;
+  const incomeDash = (flow.incomePct / 100) * circ;
+
+  const triggerVoice = (sample: VoiceSample) => {
+    const next = applyVoiceSample(accounts, transactions, sample);
+    setAccounts(next.accounts);
+    setTransactions(next.transactions);
+    setLastPhrase(sample.phrase);
+    setTab("home");
+  };
+
+  const reset = () => {
+    setAccounts(INITIAL_ACCOUNTS);
+    setTransactions(INITIAL_TRANSACTIONS);
+    setLastPhrase(null);
+  };
 
   return (
-    <section
-      id="mib"
-      aria-labelledby="mib-heading"
-      className="border-b py-16 sm:py-20"
-      style={{ borderColor: "var(--border-hairline)" }}
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid items-start gap-10 lg:grid-cols-12">
-          {/* Left Architecture & Interactive Voice Controls */}
-          <div className="lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <p
-                className="font-mono-tech text-xs font-semibold uppercase tracking-widest"
-                style={{ color: "var(--accent-signal)" }}
-              >
-                {content.eyebrow}
-              </p>
-              <span
-                className="font-mono-tech inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                style={{
-                  backgroundColor: "var(--status-emerald-bg)",
-                  color: "var(--status-emerald)",
-                }}
-              >
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                {content.demoBadge}
-              </span>
-            </div>
-
+    <section id="mib" aria-labelledby="mib-heading" className="rule-t py-16 sm:py-24">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          {/* Left Copy Column */}
+          <div className="min-w-0 lg:col-span-6">
             <h2
               id="mib-heading"
-              className="font-display mt-2 text-3xl font-bold sm:text-4xl"
-              style={{ color: "var(--ink-primary)" }}
+              className="font-display text-3xl font-semibold sm:text-4xl"
+              style={{ color: "var(--ink)" }}
             >
               {content.title}
             </h2>
-
             <p
-              className="mt-3 text-base leading-relaxed"
-              style={{ color: "var(--ink-secondary)" }}
+              className="font-mono-label mt-1.5 text-xs"
+              style={{ color: "var(--muted)" }}
             >
-              {content.subtitle}
+              {content.meta}
+            </p>
+            <p
+              className="mt-5 text-base leading-relaxed"
+              style={{ color: "var(--ink-2)" }}
+            >
+              {content.summary}
+            </p>
+            <p
+              className="font-mono-label mt-4 text-xs leading-relaxed"
+              style={{ color: "var(--muted)" }}
+            >
+              {content.stack}
             </p>
 
-            <p
-              className="font-mono-tech mt-3 text-xs"
-              style={{ color: "var(--ink-muted)" }}
-            >
-              {content.privacyNote}
-            </p>
-
-            <ul
-              className="mt-5 space-y-2.5 text-sm leading-relaxed"
-              style={{ color: "var(--ink-secondary)" }}
-            >
-              {content.architectureBullets.map((bullet) => (
-                <li key={bullet} className="flex gap-2">
-                  <span
-                    style={{ color: "var(--accent-signal)" }}
-                    aria-hidden="true"
-                  >
-                    ▸
-                  </span>
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-
-            {/* Voice-to-Transaction Interactive Trigger Box */}
-            <div className="surface-card mt-6 rounded-2xl p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+            {/* Clean inline voice prompts (no heavy wrapper box) */}
+            <div className="rule-t mt-8 pt-6">
+              <div className="flex items-center justify-between gap-2">
                 <span
-                  className="font-mono-tech text-xs font-semibold uppercase tracking-wider"
-                  style={{ color: "var(--brand-navy)" }}
+                  className="text-xs font-medium"
+                  style={{ color: "var(--muted)" }}
                 >
-                  {content.voicePromptLabel}
+                  {content.voiceLabel} · {content.demoNote}
                 </span>
                 <button
                   type="button"
-                  onClick={handleReset}
-                  className="tactile-btn font-mono-tech inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-medium"
-                  style={{
-                    borderColor: "var(--border-hairline)",
-                    color: "var(--ink-muted)",
-                  }}
+                  onClick={reset}
+                  className="pressable inline-flex cursor-pointer items-center gap-1 text-xs font-medium"
+                  style={{ color: "var(--muted)" }}
                 >
                   <RotateCcw className="h-3 w-3" aria-hidden="true" />
                   {content.resetLabel}
@@ -197,256 +144,146 @@ export default function MibInteractiveDemo({ content, locale }: Props) {
               </div>
 
               <div className="mt-3 flex flex-wrap gap-2">
-                {VOICE_PRESETS.map((preset) => (
+                {VOICE_SAMPLES.map((s) => (
                   <button
-                    key={preset.id}
+                    key={s.id}
                     type="button"
-                    onClick={() => handleRunVoice(preset)}
-                    className="tactile-btn inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 text-left text-xs font-medium"
+                    onClick={() => triggerVoice(s)}
+                    className="pressable inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium"
                     style={{
-                      borderColor: "var(--border-strong)",
-                      backgroundColor: "var(--bg-canvas)",
-                      color: "var(--ink-primary)",
+                      borderColor: "var(--rule-strong)",
+                      color: "var(--ink)",
+                      backgroundColor: "var(--surface)",
                     }}
                   >
-                    <Mic
-                      className="h-3.5 w-3.5 shrink-0"
-                      style={{ color: "var(--accent-signal)" }}
-                      aria-hidden="true"
-                    />
-                    <span>“{preset.utterance}”</span>
+                    <Mic className="h-3 w-3" style={{ color: "var(--accent)" }} aria-hidden="true" />
+                    {s.phrase}
                   </button>
                 ))}
               </div>
 
-              <label
-                className="mt-4 flex cursor-pointer items-center gap-2.5 text-xs select-none"
-                style={{ color: "var(--ink-secondary)" }}
-              >
-                <input
-                  type="checkbox"
-                  checked={simulateFallback}
-                  onChange={(e) => setSimulateFallback(e.target.checked)}
-                  className="h-4 w-4 rounded accent-blue-600"
-                />
-                <span>{content.fallbackToggleLabel}</span>
-              </label>
-
-              {lastVoiceLog && (
-                <div
-                  className="mt-4 overflow-x-auto rounded-xl border p-3.5"
-                  style={{
-                    borderColor: "var(--border-hairline)",
-                    backgroundColor: "#0b1628",
-                    color: "#e2e8f0",
-                  }}
+              {lastPhrase && (
+                <p
+                  className="font-mono-label mt-3 text-[11px]"
+                  style={{ color: "var(--accent)" }}
                 >
-                  <div className="font-mono-tech mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <span style={{ color: "#38bdf8" }}>{lastVoiceLog.engine}</span>
-                    <span style={{ color: "#34d399" }}>
-                      {lastVoiceLog.latencyMs}ms · SQLite INSERT OK
-                    </span>
-                  </div>
-                  <pre className="font-mono-tech text-[11px] leading-relaxed">
-                    <code>{JSON.stringify(lastVoiceLog.jsonPayload, null, 2)}</code>
-                  </pre>
-                </div>
+                  ✓ {lastPhrase}
+                </p>
               )}
             </div>
-
-            <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="MIB stack">
-              {content.stack.map((tech) => (
-                <li
-                  key={tech}
-                  className="font-mono-tech rounded-md px-2.5 py-1 text-xs font-medium"
-                  style={{
-                    backgroundColor: "var(--accent-soft)",
-                    color: "var(--brand-navy)",
-                  }}
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
           </div>
 
-          {/* Right Realistic Flutter Phone Demo Frame */}
-          <div className="flex justify-center lg:col-span-5">
+          {/* Right Authentic MIB v3 Liquid Glass iPhone Mockup */}
+          <div className="flex min-w-0 justify-center lg:col-span-6 lg:justify-end">
             <div
-              className="w-full max-w-[340px] overflow-hidden rounded-[32px] border-[6px] shadow-2xl"
+              className="relative w-full max-w-[318px] overflow-hidden rounded-[42px] border-[7px] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.42)]"
               style={{
-                borderColor: "#1e293b",
-                backgroundColor: phoneTheme.bg,
-                color: phoneTheme.text,
+                borderColor: "#1f2022",
+                backgroundColor: p.bg,
+                color: p.text,
               }}
-              aria-label="MIB Interactive App Simulator"
+              aria-label="MIB v3 interactive simulator"
             >
-              {/* MIB App Bar */}
-              <div
-                className="flex items-center justify-between px-4 py-3 text-white"
-                style={{ backgroundColor: phoneTheme.appBar }}
-              >
-                <div className="flex items-center gap-2">
-                  <span className="font-display text-sm font-bold tracking-wide">
-                    MIB
-                  </span>
-                  <span className="rounded bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold">
-                    DEMO
-                  </span>
-                </div>
+              {/* Subtle iOS top status / dynamic island */}
+              <div className="flex items-center justify-between px-6 pt-3 pb-1 text-[10px] font-semibold">
+                <span className="tabular">9:41</span>
+                <span className="h-4 w-16 rounded-full bg-black/90" aria-hidden="true" />
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
-                    onClick={() => setBalanceVisible((v) => !v)}
-                    className="tactile-btn inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-white/15"
-                    aria-label={
-                      locale === "es"
-                        ? "Mostrar u ocultar saldo"
-                        : "Show or hide balance"
-                    }
+                    onClick={() => setShowBalance((v) => !v)}
+                    className="pressable inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full"
+                    style={{ backgroundColor: p.raised, color: p.text }}
+                    aria-label={locale === "es" ? "Ocultar o mostrar saldos" : "Toggle balance visibility"}
                   >
-                    {balanceVisible ? (
-                      <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                    ) : (
-                      <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
+                    {showBalance ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
                   </button>
                   <button
                     type="button"
-                    onClick={() => setPhoneDark((d) => !d)}
-                    className="tactile-btn inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-white/15"
-                    aria-label={
-                      locale === "es"
-                        ? "Cambiar tema interno de MIB"
-                        : "Toggle MIB internal theme"
-                    }
+                    onClick={() => setIsDark((d) => !d)}
+                    className="pressable inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full"
+                    style={{ backgroundColor: p.raised, color: p.text }}
+                    aria-label={locale === "es" ? "Tema interno de MIB" : "Toggle MIB theme"}
                   >
-                    {phoneDark ? (
-                      <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                    ) : (
-                      <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
+                    {isDark ? <Sun className="h-3 w-3" /> : <Moon className="h-3 w-3" />}
                   </button>
                 </div>
               </div>
 
-              {/* Phone Body */}
-              <div className="min-h-[430px] p-4">
-                {/* Balance Total Card */}
-                <div
-                  className="rounded-2xl p-4 text-white shadow-md"
-                  style={{ background: phoneTheme.balanceGrad }}
-                >
-                  <div className="flex items-center justify-between text-[11px] opacity-85">
-                    <span>Balance Total (COP)</span>
-                    <span>{accounts.length} cuentas · SQLite</span>
-                  </div>
-                  <div className="font-display tabular mt-1.5 text-2xl font-bold">
-                    {balanceVisible ? formatCop(totalBalance) : "$ •••••••••"}
-                  </div>
+              {/* Screen Body */}
+              <div className="min-h-[415px] px-4 pt-3 pb-20">
+                <div className="flex items-baseline justify-between">
+                  <span className="text-xs font-medium" style={{ color: p.muted }}>
+                    MIB v3
+                  </span>
+                  <span className="text-[10px]" style={{ color: p.muted }}>
+                    {locale === "es" ? "Datos ficticios" : "Fictional data"}
+                  </span>
                 </div>
 
-                {/* Tab Content */}
-                {activeTab === "home" && (
+                {/* Large Balance Figure (matches MIB v3 largeTitle + tabularNums) */}
+                <div className="tabular mt-1 text-[30px] font-bold leading-tight tracking-tight">
+                  {showBalance ? formatCop(total) : "$ •••••••••"}
+                </div>
+
+                {tab === "home" && (
                   <div className="mt-4 space-y-3">
-                    {/* Monthly Flow Donut Chart (mirrors fl_chart PieChart) */}
                     <div
-                      className="flex items-center gap-4 rounded-2xl border p-3.5"
+                      className="flex items-center gap-4 rounded-[20px] p-3.5"
                       style={{
-                        backgroundColor: phoneTheme.card,
-                        borderColor: phoneTheme.border,
+                        backgroundColor: p.card,
+                        border: `1px solid ${p.border}`,
                       }}
                     >
-                      <svg
-                        width="82"
-                        height="82"
-                        viewBox="0 0 82 82"
-                        className="shrink-0 -rotate-90"
-                        role="img"
-                        aria-label="Income vs expense chart"
-                      >
+                      <svg width="68" height="68" viewBox="0 0 68 68" className="-rotate-90 shrink-0" role="img" aria-label="Income vs expense summary">
+                        <circle cx="34" cy="34" r={r} fill="none" stroke={p.error} strokeWidth="8" />
                         <circle
-                          cx="41"
-                          cy="41"
-                          r={donutRadius}
+                          cx="34"
+                          cy="34"
+                          r={r}
                           fill="none"
-                          stroke="#EF4444"
-                          strokeWidth="10"
-                        />
-                        <circle
-                          cx="41"
-                          cy="41"
-                          r={donutRadius}
-                          fill="none"
-                          stroke="#10B981"
-                          strokeWidth="10"
-                          strokeDasharray={`${incomeStroke} ${donutCircumference}`}
+                          stroke={p.accent}
+                          strokeWidth="8"
+                          strokeDasharray={`${incomeDash} ${circ}`}
                         />
                       </svg>
-                      <div className="min-w-0 flex-1 space-y-1.5 text-xs">
-                        <div className="font-semibold">
-                          {locale === "es" ? "Resumen Mensual" : "Monthly Summary"}
+                      <div className="min-w-0 flex-1 space-y-1 text-xs">
+                        <div className="flex justify-between">
+                          <span style={{ color: p.muted }}>{locale === "es" ? "Ingresos" : "Income"}</span>
+                          <span className="tabular font-semibold" style={{ color: p.accent }}>{flow.incomePct}%</span>
                         </div>
-                        <div className="flex items-center justify-between">
-                          <span className="flex items-center gap-1.5">
-                            <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
-                            {locale === "es" ? "Ingresos" : "Income"}
-                          </span>
-                          <span className="tabular font-semibold text-emerald-500">
-                            {flow.incomePercent}%
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="flex items-center gap-1.5">
-                            <span className="h-2 w-2 rounded-full bg-red-500"></span>
-                            {locale === "es" ? "Egresos" : "Expenses"}
-                          </span>
-                          <span className="tabular font-semibold text-red-500">
-                            {flow.expensePercent}%
-                          </span>
+                        <div className="flex justify-between">
+                          <span style={{ color: p.muted }}>{locale === "es" ? "Egresos" : "Expenses"}</span>
+                          <span className="tabular font-semibold" style={{ color: p.error }}>{flow.expensePct}%</span>
                         </div>
                       </div>
                     </div>
 
-                    {/* Recent Transactions */}
                     <div
-                      className="rounded-2xl border p-3.5"
+                      className="rounded-[20px] p-3.5"
                       style={{
-                        backgroundColor: phoneTheme.card,
-                        borderColor: phoneTheme.border,
+                        backgroundColor: p.card,
+                        border: `1px solid ${p.border}`,
                       }}
                     >
-                      <div className="mb-2 text-xs font-semibold">
-                        {locale === "es"
-                          ? "Movimientos recientes"
-                          : "Recent transactions"}
+                      <div className="mb-2 text-[11px] font-semibold" style={{ color: p.muted }}>
+                        {locale === "es" ? "Movimientos" : "Recent"}
                       </div>
-                      <ul className="space-y-2">
+                      <ul className="space-y-2.5">
                         {transactions.slice(0, 3).map((tx) => (
-                          <li
-                            key={tx.id}
-                            className="flex items-center justify-between gap-2 text-xs"
-                          >
+                          <li key={tx.id} className="flex items-center justify-between text-xs">
                             <div className="min-w-0">
-                              <div className="truncate font-medium">
-                                {tx.description}
-                              </div>
-                              <div
-                                className="text-[10px]"
-                                style={{ color: phoneTheme.muted }}
-                              >
+                              <div className="truncate font-medium">{tx.description}</div>
+                              <div className="text-[10px]" style={{ color: p.muted }}>
                                 {tx.accountName} · {tx.dateLabel}
                               </div>
                             </div>
                             <span
                               className="tabular shrink-0 font-semibold"
-                              style={{
-                                color:
-                                  tx.type === "income" ? "#10B981" : "#EF4444",
-                              }}
+                              style={{ color: tx.type === "income" ? p.accent : p.error }}
                             >
                               {tx.type === "income" ? "+" : "-"}
-                              {balanceVisible ? formatCop(tx.amount) : "$ •••"}
+                              {showBalance ? formatCop(tx.amount) : "$ •••"}
                             </span>
                           </li>
                         ))}
@@ -455,188 +292,152 @@ export default function MibInteractiveDemo({ content, locale }: Props) {
                   </div>
                 )}
 
-                {activeTab === "accounts" && (
-                  <ul className="mt-4 space-y-2.5">
+                {tab === "accounts" && (
+                  <ul className="mt-4 space-y-2">
                     {accounts.map((acc) => (
                       <li
                         key={acc.id}
-                        className="flex items-center justify-between rounded-2xl border p-3"
+                        className="flex items-center justify-between rounded-[18px] px-3.5 py-3"
                         style={{
-                          backgroundColor: phoneTheme.card,
-                          borderColor: phoneTheme.border,
+                          backgroundColor: p.card,
+                          border: `1px solid ${p.border}`,
                         }}
                       >
                         <div className="flex items-center gap-3">
                           <span
-                            className="flex h-9 w-9 items-center justify-center rounded-xl text-xs font-bold"
-                            style={{
-                              backgroundColor: acc.badgeBg,
-                              color: acc.badgeText,
-                            }}
+                            className="flex h-8 w-8 items-center justify-center rounded-xl text-xs font-bold"
+                            style={{ backgroundColor: p.raised, color: p.primary }}
                           >
-                            {acc.shortCode}
+                            {acc.monogram}
                           </span>
                           <div>
-                            <div className="text-xs font-bold">{acc.name}</div>
-                            <div
-                              className="text-[10px]"
-                              style={{ color: phoneTheme.muted }}
-                            >
+                            <div className="text-xs font-semibold">{acc.name}</div>
+                            <div className="text-[10px]" style={{ color: p.muted }}>
                               {acc.kind}
                             </div>
                           </div>
                         </div>
-                        <span
-                          className="tabular text-xs font-bold"
-                          style={{
-                            color: phoneDark ? "#FFFFFF" : phoneTheme.primary,
-                          }}
-                        >
-                          {balanceVisible ? formatCop(acc.balance) : "$ •••••"}
+                        <span className="tabular text-xs font-semibold">
+                          {showBalance ? formatCop(acc.balance) : "$ •••••"}
                         </span>
                       </li>
                     ))}
                   </ul>
                 )}
 
-                {activeTab === "loans" && (
-                  <ul className="mt-4 space-y-2.5">
-                    {INITIAL_LOANS.map((loan) => {
-                      const pct = Math.round((loan.paid / loan.principal) * 100);
-                      return (
-                        <li
-                          key={loan.id}
-                          className="rounded-2xl border p-3.5"
-                          style={{
-                            backgroundColor: phoneTheme.card,
-                            borderColor: phoneTheme.border,
-                          }}
-                        >
-                          <div className="flex items-center justify-between text-xs font-bold">
-                            <span>{loan.name}</span>
-                            <span className="tabular">{pct}%</span>
-                          </div>
-                          <div
-                            className="mt-1 text-[11px]"
-                            style={{ color: phoneTheme.muted }}
-                          >
-                            {loan.type === "lent"
-                              ? locale === "es"
-                                ? "Por cobrar"
-                                : "Owed to you"
-                              : locale === "es"
-                                ? "Por pagar"
-                                : "Payable"}{" "}
-                            ·{" "}
-                            {balanceVisible
-                              ? `${formatCop(loan.paid)} / ${formatCop(loan.principal)}`
-                              : "$ ••• / $ •••"}
-                          </div>
-                          <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-500/20">
-                            <div
-                              className="h-full rounded-full"
-                              style={{
-                                width: `${pct}%`,
-                                backgroundColor:
-                                  loan.type === "lent" ? "#10B981" : "#6565FF",
-                              }}
-                            />
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-
-                {activeTab === "voice" && (
+                {tab === "cards" && (
                   <div className="mt-4 space-y-3">
                     <div
-                      className="rounded-2xl border p-3.5"
+                      className="rounded-[20px] p-4"
                       style={{
-                        backgroundColor: phoneTheme.card,
-                        borderColor: phoneTheme.border,
+                        backgroundColor: p.card,
+                        border: `1px solid ${p.border}`,
                       }}
                     >
-                      <div className="flex items-center gap-2 text-xs font-bold">
-                        <Mic
-                          className="h-4 w-4"
-                          style={{ color: phoneTheme.accent }}
-                          aria-hidden="true"
-                        />
-                        <span>
-                          {locale === "es"
-                            ? "Registro por Voz (es_CO)"
-                            : "Voice Parser (es_CO)"}
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold">{DEMO_CREDIT_CARD.name}</span>
+                        <span className="tabular text-[11px]" style={{ color: p.muted }}>
+                          {util}% {locale === "es" ? "uso" : "used"}
                         </span>
                       </div>
-                      <p
-                        className="mt-1.5 text-[11px] leading-relaxed"
-                        style={{ color: phoneTheme.muted }}
-                      >
-                        {lastVoiceLog
-                          ? `“${lastVoiceLog.utterance}”`
-                          : locale === "es"
-                            ? "Toca un comando de ejemplo para registrar un movimiento y actualizar el saldo."
-                            : "Tap a sample utterance to parse a transaction and update balances live."}
-                      </p>
-                      <div className="mt-3 flex flex-col gap-1.5">
-                        {VOICE_PRESETS.map((preset) => (
-                          <button
-                            key={preset.id}
-                            type="button"
-                            onClick={() => handleRunVoice(preset)}
-                            className="tactile-btn cursor-pointer rounded-xl border px-2.5 py-2 text-left text-[11px] font-medium"
-                            style={{
-                              borderColor: phoneTheme.border,
-                              backgroundColor: phoneTheme.bg,
-                              color: phoneTheme.text,
-                            }}
-                          >
-                            ▸ {preset.utterance}
-                          </button>
-                        ))}
+                      <div className="tabular mt-2 text-xl font-bold">
+                        {showBalance ? formatCop(DEMO_CREDIT_CARD.debt) : "$ •••••"}
+                      </div>
+                      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full" style={{ backgroundColor: p.raised }}>
+                        <div className="h-full rounded-full" style={{ width: `${util}%`, backgroundColor: p.primary }} />
+                      </div>
+                      <div className="mt-2 flex justify-between text-[10px]" style={{ color: p.muted }}>
+                        <span>{locale === "es" ? "Cupo" : "Limit"}: {showBalance ? formatCop(DEMO_CREDIT_CARD.creditLimit) : "•••"}</span>
+                        <span style={{ color: p.accent }}>Cashback: {showBalance ? formatCop(DEMO_CREDIT_CARD.cashbackAvailable) : "•••"}</span>
                       </div>
                     </div>
+
+                    <div
+                      className="rounded-[20px] p-3.5"
+                      style={{
+                        backgroundColor: p.card,
+                        border: `1px solid ${p.border}`,
+                      }}
+                    >
+                      <div className="mb-2 text-[11px] font-semibold" style={{ color: p.muted }}>
+                        {locale === "es" ? "Cuotas activas" : "Active installments"}
+                      </div>
+                      <ul className="space-y-2 text-xs">
+                        {DEMO_CREDIT_CARD.installments.map((inst) => (
+                          <li key={inst.label} className="flex items-center justify-between">
+                            <span>
+                              {inst.label} <span style={{ color: p.muted }}>({inst.current}/{inst.total})</span>
+                            </span>
+                            <span className="tabular font-medium">
+                              {showBalance ? formatCop(inst.monthly) : "•••"}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+
+                {tab === "voice" && (
+                  <div className="mt-4 space-y-2.5">
+                    <p className="text-xs" style={{ color: p.muted }}>
+                      {locale === "es"
+                        ? "Mantén para hablar · Groq / Gemini"
+                        : "Hold-to-talk · Groq / Gemini"}
+                    </p>
+                    {VOICE_SAMPLES.map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => triggerVoice(s)}
+                        className="pressable w-full cursor-pointer rounded-[16px] px-3.5 py-2.5 text-left text-xs font-medium"
+                        style={{
+                          backgroundColor: p.card,
+                          border: `1px solid ${p.border}`,
+                          color: p.text,
+                        }}
+                      >
+                        ▸ {s.phrase}
+                      </button>
+                    ))}
                   </div>
                 )}
               </div>
 
-              {/* Bottom Navigation Bar */}
+              {/* Floating Translucent Liquid Glass Tab Bar (mirrors mib-v3 GlassTabBar) */}
               <div
-                className="grid grid-cols-4 border-t py-2"
-                style={{
-                  backgroundColor: phoneTheme.card,
-                  borderColor: phoneTheme.border,
-                }}
                 role="tablist"
-                aria-label="MIB simulator views"
+                aria-label="MIB v3 tabs"
+                className="absolute right-4 bottom-3 left-4 grid grid-cols-4 rounded-full p-1 backdrop-blur-xl"
+                style={{
+                  backgroundColor: p.glass,
+                  border: `1px solid ${p.border}`,
+                  boxShadow: "0 8px 24px -8px rgba(0,0,0,0.28)",
+                }}
               >
                 {(
                   [
                     { id: "home", label: content.tabs.home, Icon: Home },
                     { id: "accounts", label: content.tabs.accounts, Icon: Wallet },
-                    { id: "loans", label: content.tabs.loans, Icon: Handshake },
+                    { id: "cards", label: content.tabs.cards, Icon: CreditCard },
                     { id: "voice", label: content.tabs.voice, Icon: Mic },
                   ] as const
                 ).map(({ id, label, Icon }) => {
-                  const active = activeTab === id;
+                  const active = tab === id;
                   return (
                     <button
                       key={id}
                       type="button"
                       role="tab"
                       aria-selected={active}
-                      onClick={() => setActiveTab(id)}
-                      className="tactile-btn flex cursor-pointer flex-col items-center gap-0.5 py-1 text-[10px] font-semibold"
+                      onClick={() => setTab(id)}
+                      className="pressable flex cursor-pointer flex-col items-center gap-0.5 rounded-full py-1.5 text-[9px] font-semibold"
                       style={{
-                        color: active
-                          ? phoneDark
-                            ? "#F472B6"
-                            : "#0404E2"
-                          : phoneTheme.muted,
+                        backgroundColor: active ? p.raised : "transparent",
+                        color: active ? p.primary : p.muted,
                       }}
                     >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{label}</span>
                     </button>
                   );

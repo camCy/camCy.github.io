@@ -4,10 +4,6 @@ export function buildJsonLdGraph(locale: Locale) {
   const content = PORTFOLIO[locale];
   const pageUrl = `${PERSON_META.siteUrl}${content.canonicalPath}`;
 
-  const knowsAbout = Array.from(
-    new Set(content.experienceSection.skills.flatMap((group) => group.items))
-  );
-
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -39,7 +35,7 @@ export function buildJsonLdGraph(locale: Locale) {
           locale === "es"
             ? "Ingeniero de Sistemas y Telecomunicaciones | App Lead Developer"
             : "Systems & Telecommunications Engineer | App Lead Developer",
-        description: content.hero.thesis,
+        description: content.hero.bio,
         address: {
           "@type": "PostalAddress",
           addressLocality: "Pereira",
@@ -56,7 +52,24 @@ export function buildJsonLdGraph(locale: Locale) {
           url: PERSON_META.prosavisUrl,
         },
         knowsLanguage: ["Spanish", "English"],
-        knowsAbout,
+        knowsAbout: [
+          "TypeScript",
+          "Rust",
+          "Tauri 2",
+          "Python",
+          "Dart",
+          "Flutter",
+          "React",
+          "Expo",
+          "Supabase",
+          "Firebase",
+          "Google Cloud Platform",
+          "AWS",
+          "Microsoft SQL Server",
+          "ETL",
+          "Machine Learning",
+          "ISO 27001",
+        ],
         sameAs: [PERSON_META.githubUrl, PERSON_META.linkedinUrl],
       },
       {
@@ -65,23 +78,31 @@ export function buildJsonLdGraph(locale: Locale) {
         applicationCategory: "LifestyleApplication",
         operatingSystem: "Android, iOS, Web",
         url: PERSON_META.prosavisUrl,
-        description: content.prosavis.subtitle,
+        description: content.prosavis.summary,
         contributor: { "@id": `${PERSON_META.siteUrl}/#person` },
       },
       {
         "@type": "SoftwareApplication",
-        name: "MIB — Local-First Personal Finance App",
+        name: "MIB v3",
         applicationCategory: "FinanceApplication",
-        operatingSystem: "Android, iOS, Web, Windows, macOS",
-        description: content.mib.subtitle,
+        operatingSystem: "iOS, Android, Web PWA",
+        description: content.mib.summary,
+        author: { "@id": `${PERSON_META.siteUrl}/#person` },
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: "Groq-Dictation (Rust + Tauri 2)",
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Windows, Linux",
+        description: content.groq.summary,
         author: { "@id": `${PERSON_META.siteUrl}/#person` },
       },
       {
         "@type": "SoftwareSourceCode",
-        name: "ASR GUI — Spanish Speech-to-Text Pipeline",
+        name: "ASR GUI",
         codeRepository: "https://github.com/camCy/asr_gui_project",
         programmingLanguage: "Python",
-        description: content.projectsSection.items[2].summary,
+        description: content.otherWork.asr.summary,
         author: { "@id": `${PERSON_META.siteUrl}/#person` },
       },
     ],

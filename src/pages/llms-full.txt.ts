@@ -4,87 +4,63 @@ import { PERSON_META, PORTFOLIO } from "../data/portfolio";
 export const GET: APIRoute = () => {
   const en = PORTFOLIO.en;
 
-  const experienceBlock = en.experienceSection.items
-    .map(
-      (item) =>
-        `### ${item.role} — ${item.company} (${item.period} | ${item.location})\n` +
-        item.bullets.map((b) => `- ${b}`).join("\n") +
-        `\n- Stack: ${item.stack.join(", ")}`
-    )
-    .join("\n\n");
+  const body = `# ${PERSON_META.name} — Full Dossier
 
-  const prosavisLayers = en.prosavis.layers
-    .map(
-      (l) =>
-        `#### ${l.name} (${l.tag})\n${l.summary}\n` +
-        l.highlights.map((h) => `- ${h}`).join("\n") +
-        `\n- Stack: ${l.stack.join(", ")}`
-    )
-    .join("\n\n");
-
-  const otherProjects = en.projectsSection.items
-    .map(
-      (p) =>
-        `### ${p.name} (${p.category} · ${p.period} · ${p.visibilityLabel})\n` +
-        (p.repoUrl ? `Repository: ${p.repoUrl}\n` : "") +
-        `${p.summary}\n` +
-        p.engineeringHighlights.map((h) => `- ${h}`).join("\n") +
-        `\n- Stack: ${p.stack.join(", ")}`
-    )
-    .join("\n\n");
-
-  const skillsBlock = en.experienceSection.skills
-    .map((s) => `- **${s.category}:** ${s.items.join(", ")}`)
-    .join("\n");
-
-  const body = `# ${PERSON_META.name} — Complete Technical Dossier (llms-full.txt)
-
-- Degree: ${en.experienceSection.education.degree}, ${en.experienceSection.education.institution} (${en.experienceSection.education.period})
-- Positioning: Mid-level Systems & Telecommunications Engineer | Full Stack, Software & Data/Cloud Engineering
-- Location: ${PERSON_META.location} (Open to Remote LATAM / US / Global & Hybrid Colombia)
-- Languages: ${en.experienceSection.languages.join(" | ")}
+- Role: Systems & Telecommunications Engineer (Mid-level)
+- Location: ${PERSON_META.location} (Open to Remote & Hybrid)
+- Email: ${PERSON_META.email}
+- Phone: ${PERSON_META.phone}
+- Languages: ${en.experienceSection.languages}
 - Portfolio (EN): ${PERSON_META.siteUrl}/
 - Portfolio (ES): ${PERSON_META.siteUrl}/es/
 - GitHub: ${PERSON_META.githubUrl}
 - LinkedIn: ${PERSON_META.linkedinUrl}
-- Email: ${PERSON_META.email}
-- Phone: ${PERSON_META.phone}
-- ATS CV (EN PDF): ${PERSON_META.siteUrl}${en.cvPdfPath}
-- ATS CV (ES PDF): ${PERSON_META.siteUrl}${PORTFOLIO.es.cvPdfPath}
+- ATS Resume EN: ${PERSON_META.siteUrl}${en.cvPdfPath}
+- ATS Resume ES: ${PERSON_META.siteUrl}${PORTFOLIO.es.cvPdfPath}
 
-## Professional Summary
-${en.hero.thesis}
+## Summary
+${en.hero.bio}
 
-## Work Experience
-${experienceBlock}
+## Selected Projects
+### Prosavis (${PERSON_META.prosavisUrl})
+${en.prosavis.meta}
+${en.prosavis.summary}
+Verified scale: ${en.prosavis.stats}.
+${en.prosavis.layers.map((l) => `- **${l.name}:** ${l.note} (${l.stack})`).join("\n")}
 
-## Flagship Architecture: Prosavis (${PERSON_META.prosavisUrl})
-Verified scale: ${en.prosavis.metrics.map((m) => `${m.value} ${m.label}`).join(" · ")}.
+### MIB v3 (branch: mib-v3)
+${en.mib.meta}
+${en.mib.summary}
+Stack: ${en.mib.stack}
 
-${prosavisLayers}
+### Groq-Dictation (branch: rust)
+${en.groq.meta}
+${en.groq.summary}
+Stack: ${en.groq.stack}
 
-## Interactive Showcase: MIB — Local-First Personal Finance App
-${en.mib.subtitle}
-${en.mib.architectureBullets.map((b) => `- ${b}`).join("\n")}
-- Stack: ${en.mib.stack.join(", ")}
+### PdM-Manager
+${en.otherWork.pdm.meta}
+${en.otherWork.pdm.summary}
+Stack: ${en.otherWork.pdm.stack}
 
-## Selected Engineering Projects
-${otherProjects}
+### ASR GUI (${en.otherWork.asr.repoUrl})
+${en.otherWork.asr.meta}
+${en.otherWork.asr.summary}
+Stack: ${en.otherWork.asr.stack}
 
-## Verified Technical Skills
-${skillsBlock}
+## Experience
+${en.experienceSection.rows.map((r) => `- **${r.role} — ${r.company}** (${r.period}, ${r.location}): ${r.summary}`).join("\n")}
 
-## Education & Academic Distinctions
-- ${en.experienceSection.education.degree} — ${en.experienceSection.education.institution} (${en.experienceSection.education.period})
-${en.experienceSection.education.highlights.map((h) => `- ${h}`).join("\n")}
-
-## Certifications
+## Education & Certifications
+- ${en.experienceSection.education.degree} — ${en.experienceSection.education.school} (${en.experienceSection.education.period})
+- ${en.experienceSection.education.note}
 ${en.experienceSection.certifications.map((c) => `- ${c}`).join("\n")}
+
+## Stack
+${en.experienceSection.stackLine}
 `;
 
   return new Response(body, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-    },
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 };

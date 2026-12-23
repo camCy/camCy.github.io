@@ -5,34 +5,29 @@ export const GET: APIRoute = () => {
   const en = PORTFOLIO.en;
   const body = `# ${PERSON_META.name}
 
-> ${en.hero.degreeBadge} (Mid-level) — ${en.hero.headline}. App Lead Developer at Prosavis (1,500+ users), full-stack TypeScript/React/Flutter, Firebase/GCP, AWS/SQL Server ETL under ISO 27001, and applied AI pipelines.
+> Systems & Telecommunications Engineer (Mid-level) building mobile, web, data, and AI software. App Lead Developer at Prosavis (1,500+ users).
 
-## Canonical Pages
-- [English Portfolio (Default)](${PERSON_META.siteUrl}/): Main portfolio, Prosavis interactive architecture, MIB live simulator, and projects.
-- [Spanish Portfolio (Español)](${PERSON_META.siteUrl}/es/): Full Spanish version for LATAM and Colombia hiring teams.
-- [Full Machine-Readable Dossier](${PERSON_META.siteUrl}/llms-full.txt): Complete career history, verified metrics, project architectures, and skills in plain Markdown.
+## Pages
+- [Portfolio (English)](${PERSON_META.siteUrl}/)
+- [Portafolio (Español)](${PERSON_META.siteUrl}/es/)
+- [Full Dossier](${PERSON_META.siteUrl}/llms-full.txt)
+- [ATS Resume EN (PDF)](${PERSON_META.siteUrl}${en.cvPdfPath})
+- [ATS Resume ES (PDF)](${PERSON_META.siteUrl}${PORTFOLIO.es.cvPdfPath})
 
-## ATS Resumes (1-Page PDF)
-- [English ATS CV (PDF)](${PERSON_META.siteUrl}${en.cvPdfPath})
-- [Spanish ATS CV (PDF)](${PERSON_META.siteUrl}${PORTFOLIO.es.cvPdfPath})
+## Selected Work
+- **Prosavis** (${PERSON_META.prosavisUrl}): Production marketplace (1,500+ users: 900+ providers, 600+ clients) across Flutter, React 18/TS admin panel, Firebase Cloud Functions v2, and Gemini AI.
+- **MIB v3** (latest branch \`mib-v3\`): Private mobile-first personal finance PWA built with Expo 57 (React Native Web), iOS Liquid Glass, Supabase Auth + MFA TOTP + Postgres RLS, offline queue, credit cards (installments/cashback), Apple Shortcuts, and voice entry.
+- **Groq-Dictation** (latest branch \`rust\`): Native desktop voice dictation rebuilt from Electron into Tauri 2 + Rust (\`dictation-core\` crate), 200x200 transparent glass bubble, F9 global hotkey, and Kroko-ASR live local preview before Groq Whisper Large v3.
+- **PdM-Manager**: Inter-institutional ML predictive maintenance research (UCP & UAO) — relational DB, Python software, synthetic datasets.
+- **ASR GUI** (https://github.com/camCy/asr_gui_project): Public local Spanish audio/video transcription pipeline (Python, Streamlit, faster-whisper, CTranslate2, FFmpeg).
 
-## Curated Projects (5)
-- **Prosavis** (${PERSON_META.prosavisUrl}): Production marketplace (1,500+ users: 900+ providers, 600+ clients) across Flutter (Clean Architecture, BLoC), React 18/TypeScript admin panel, Firebase Cloud Functions v2 (Node.js 20), and Gemini AI.
-- **MIB**: Cross-platform local-first personal finance app in Flutter + SQLite v4, biometric lock, Google Drive backup, and Spanish voice-to-transaction parsing (Groq primary + Gemini 2.0 Flash fallback).
-- **Groq-Dictation**: Cross-platform desktop voice dictation app (Electron 42, React 19, TypeScript, Whisper STT, Groq LLM, llmlingua-2 token optimizer) packaged for Windows (.exe) and Linux (AppImage, .pacman).
-- **PdM-Manager**: Inter-institutional ML predictive maintenance research software (Universidad Católica de Pereira & Universidad Autónoma de Occidente) — relational DB design, Python software, synthetic industrial datasets.
-- **ASR GUI** (https://github.com/camCy/asr_gui_project): Public local Spanish audio/video transcription pipeline (Python, Streamlit, faster-whisper, CTranslate2, FFmpeg) outputting TXT and JSON latency/RTF metrics.
-
-## Profiles & Contact
+## Contact
+- Email: ${PERSON_META.email}
 - GitHub: ${PERSON_META.githubUrl}
 - LinkedIn: ${PERSON_META.linkedinUrl}
-- Email: ${PERSON_META.email}
-- Location: ${PERSON_META.location} (Open to Remote & Hybrid)
 `;
 
   return new Response(body, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-    },
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 };
