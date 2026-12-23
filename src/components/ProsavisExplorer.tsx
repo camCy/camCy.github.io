@@ -67,31 +67,19 @@ export default function ProsavisExplorer({ content, workLabel }: Props) {
           {content.stats}
         </p>
 
-        {/* Clean Real Phone Screenshots — floating naturally on the canvas */}
-        <div className="mt-10 grid grid-cols-3 gap-4 sm:gap-7">
+        {/* Official Live Prosavis v1.2.0 App Store Screenshots */}
+        <div className="mt-10 grid grid-cols-3 gap-3 sm:gap-6">
           {content.screens.map((screen) => (
             <figure key={screen.id} className="min-w-0">
-              <div
-                className="overflow-hidden rounded-[20px] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.32)] sm:rounded-[28px]"
-                style={{ backgroundColor: "#141618" }}
-              >
+              <div className="overflow-hidden rounded-2xl shadow-[0_18px_40px_-18px_rgba(0,0,0,0.3)] sm:rounded-[24px]">
                 <img
-                  src={screen.lightSrc}
+                  src={screen.src}
                   alt={screen.alt}
-                  width="540"
-                  height="1170"
+                  width="600"
+                  height="1298"
                   loading="lazy"
                   decoding="async"
-                  className="prosavis-img-light block h-auto w-full"
-                />
-                <img
-                  src={screen.darkSrc}
-                  alt={screen.alt}
-                  width="540"
-                  height="1170"
-                  loading="lazy"
-                  decoding="async"
-                  className="prosavis-img-dark block h-auto w-full"
+                  className="block h-auto w-full"
                 />
               </div>
             </figure>

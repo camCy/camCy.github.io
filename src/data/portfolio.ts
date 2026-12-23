@@ -51,8 +51,7 @@ export interface PortfolioContent {
     screens: Array<{
       id: string;
       alt: string;
-      lightSrc: string;
-      darkSrc: string;
+      src: string;
     }>;
   };
   mib: {
@@ -200,22 +199,19 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
       ],
       screens: [
         {
-          id: "home",
-          alt: "Prosavis app home screen",
-          lightSrc: "/images/prosavis/1-Inicio.webp",
-          darkSrc: "/images/prosavis/1-Dark.webp",
+          id: "limpieza",
+          alt: "Prosavis v1.2.0 cleaning landing screen (App Store)",
+          src: "/images/prosavis/v120-limpieza.webp",
         },
         {
-          id: "categories",
-          alt: "Prosavis app categories screen",
-          lightSrc: "/images/prosavis/3-Categoria.webp",
-          darkSrc: "/images/prosavis/3-dark.webp",
+          id: "explorar",
+          alt: "Prosavis v1.2.0 AI search and marketplace discovery (App Store)",
+          src: "/images/prosavis/v120-explorar.webp",
         },
         {
-          id: "verification",
-          alt: "Prosavis verification flow",
-          lightSrc: "/images/prosavis/7-verificacion.webp",
-          darkSrc: "/images/prosavis/7-dark.webp",
+          id: "verificacion",
+          alt: "Prosavis v1.2.0 identity verification flow (App Store)",
+          src: "/images/prosavis/v120-verificacion.webp",
         },
       ],
     },
@@ -258,8 +254,8 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
         title: "PdM-Manager",
         meta: "ML Research · UCP & UAO · 2024 – 2025",
         summary:
-          "Inter-institutional predictive maintenance tool anticipating industrial equipment failures. I designed the relational database, built Python software, and generated synthetic datasets to test early ML models.",
-        stack: "Python · Machine Learning · SQL · Synthetic Data",
+          "Predictive maintenance platform ingesting ESP32/MPU6050 vibration streams via MQTT (HiveMQ) into PostgreSQL, running a background Keras RNN classifier every 30 s, and plotting triaxial alerts in Chart.js.",
+        stack: "FastAPI · PostgreSQL · SQLAlchemy · Keras RNN · MQTT · Chart.js · JWT",
       },
       asr: {
         title: "ASR GUI",
@@ -392,22 +388,19 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
       ],
       screens: [
         {
-          id: "home",
-          alt: "Pantalla principal de Prosavis",
-          lightSrc: "/images/prosavis/1-Inicio.webp",
-          darkSrc: "/images/prosavis/1-Dark.webp",
+          id: "limpieza",
+          alt: "Prosavis v1.2.0 pantalla de limpieza (App Store)",
+          src: "/images/prosavis/v120-limpieza.webp",
         },
         {
-          id: "categories",
-          alt: "Categorías de servicios en Prosavis",
-          lightSrc: "/images/prosavis/3-Categoria.webp",
-          darkSrc: "/images/prosavis/3-dark.webp",
+          id: "explorar",
+          alt: "Prosavis v1.2.0 búsqueda con IA y marketplace (App Store)",
+          src: "/images/prosavis/v120-explorar.webp",
         },
         {
-          id: "verification",
-          alt: "Flujo de verificación de Prosavis",
-          lightSrc: "/images/prosavis/7-verificacion.webp",
-          darkSrc: "/images/prosavis/7-dark.webp",
+          id: "verificacion",
+          alt: "Prosavis v1.2.0 verificación de identidad (App Store)",
+          src: "/images/prosavis/v120-verificacion.webp",
         },
       ],
     },
@@ -450,8 +443,8 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
         title: "PdM-Manager",
         meta: "Investigación ML · UCP y UAO · 2024 – 2025",
         summary:
-          "Herramienta interinstitucional de mantenimiento predictivo para anticipar fallas industriales. Diseñé la base de datos relacional, construí software en Python y generé datos sintéticos para validar modelos iniciales de ML.",
-        stack: "Python · Machine Learning · SQL · Datos Sintéticos",
+          "Plataforma de mantenimiento predictivo que recibe vibración triaxial de ESP32/MPU6050 vía MQTT (HiveMQ) en PostgreSQL, clasifica severidad con un modelo RNN Keras cada 30 s y grafica alertas en Chart.js.",
+        stack: "FastAPI · PostgreSQL · SQLAlchemy · Keras RNN · MQTT · Chart.js · JWT",
       },
       asr: {
         title: "ASR GUI",

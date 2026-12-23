@@ -7,30 +7,77 @@ interface Props {
 
 const { content } = Astro.props;
 const { pdm, asr } = content.otherWork;
+const isEs = content.locale === "es";
 ---
 
-<section aria-label="Additional projects" class="rule-t py-14 sm:py-20">
-  <div class="mx-auto grid max-w-5xl gap-12 px-5 sm:px-8 md:grid-cols-2">
+<section aria-label="Additional projects" class="rule-t py-16 sm:py-24">
+  <div class="mx-auto max-w-5xl space-y-20 px-5 sm:px-8">
+    <!-- PdM-Manager -->
     <article class="min-w-0">
-      <h2 class="font-display text-2xl font-semibold" style="color: var(--ink);">
-        {pdm.title}
-      </h2>
-      <p class="font-mono-label mt-1 text-xs" style="color: var(--muted);">
-        {pdm.meta}
-      </p>
-      <p class="mt-4 text-sm leading-relaxed sm:text-[15px]" style="color: var(--ink-2);">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <div>
+          <h2 class="font-display text-3xl font-semibold" style="color: var(--ink);">
+            {pdm.title}
+          </h2>
+          <p class="font-mono-label mt-1.5 text-xs" style="color: var(--muted);">
+            {pdm.meta}
+          </p>
+        </div>
+        <a
+          href="https://github.com/Nico2603/PdM-Manager"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-sm font-medium underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70"
+          style="color: var(--accent);"
+        >
+          {isEs ? "Ver repo ↗" : "View repo ↗"}
+        </a>
+      </div>
+
+      <p class="mt-4 max-w-2xl text-base leading-relaxed" style="color: var(--ink-2);">
         {pdm.summary}
       </p>
-      <p class="font-mono-label mt-4 text-xs" style="color: var(--muted);">
+      <p class="font-mono-label mt-3 text-xs" style="color: var(--muted);">
         {pdm.stack}
       </p>
+
+      <div class="mt-7 grid gap-4 sm:grid-cols-2">
+        <figure class="overflow-hidden rounded-2xl border" style="border-color: var(--rule);">
+          <img
+            src="/images/pdm/pdm-dashboard.webp"
+            alt={isEs ? "Dashboard de PdM-Manager con series triaxiales y alertas" : "PdM-Manager dashboard with triaxial charts and alerts"}
+            width="960"
+            height="580"
+            loading="lazy"
+            decoding="async"
+            class="block h-auto w-full"
+          />
+        </figure>
+        <figure class="overflow-hidden rounded-2xl border" style="border-color: var(--rule);">
+          <img
+            src="/images/pdm/pdm-config.webp"
+            alt={isEs ? "Pipeline ML y estado /health en PdM-Manager" : "PdM-Manager ML pipeline and /health status"}
+            width="960"
+            height="580"
+            loading="lazy"
+            decoding="async"
+            class="block h-auto w-full"
+          />
+        </figure>
+      </div>
     </article>
 
-    <article class="min-w-0">
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 class="font-display text-2xl font-semibold" style="color: var(--ink);">
-          {asr.title}
-        </h2>
+    <!-- ASR GUI -->
+    <article class="rule-t min-w-0 pt-16">
+      <div class="flex flex-wrap items-baseline justify-between gap-3">
+        <div>
+          <h2 class="font-display text-3xl font-semibold" style="color: var(--ink);">
+            {asr.title}
+          </h2>
+          <p class="font-mono-label mt-1.5 text-xs" style="color: var(--muted);">
+            {asr.meta}
+          </p>
+        </div>
         <a
           href={asr.repoUrl}
           target="_blank"
@@ -41,15 +88,38 @@ const { pdm, asr } = content.otherWork;
           {asr.repoLabel}
         </a>
       </div>
-      <p class="font-mono-label mt-1 text-xs" style="color: var(--muted);">
-        {asr.meta}
-      </p>
-      <p class="mt-4 text-sm leading-relaxed sm:text-[15px]" style="color: var(--ink-2);">
+
+      <p class="mt-4 max-w-2xl text-base leading-relaxed" style="color: var(--ink-2);">
         {asr.summary}
       </p>
-      <p class="font-mono-label mt-4 text-xs" style="color: var(--muted);">
+      <p class="font-mono-label mt-3 text-xs" style="color: var(--muted);">
         {asr.stack}
       </p>
+
+      <div class="mt-7 grid gap-4 sm:grid-cols-2">
+        <figure class="overflow-hidden rounded-2xl border" style="border-color: var(--rule);">
+          <img
+            src="/images/asr/asr-streamlit.webp"
+            alt={isEs ? "Interfaz Streamlit local de ASR GUI" : "ASR GUI local Streamlit interface"}
+            width="960"
+            height="580"
+            loading="lazy"
+            decoding="async"
+            class="block h-auto w-full"
+          />
+        </figure>
+        <figure class="overflow-hidden rounded-2xl border" style="border-color: var(--rule);">
+          <img
+            src="/images/asr/asr-json.webp"
+            alt={isEs ? "Esquema JSON de salida y métricas RTF de ASR GUI" : "ASR GUI JSON output schema and RTF metrics"}
+            width="960"
+            height="580"
+            loading="lazy"
+            decoding="async"
+            class="block h-auto w-full"
+          />
+        </figure>
+      </div>
     </article>
   </div>
 </section>
