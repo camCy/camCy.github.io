@@ -7,6 +7,34 @@ interface Props {
 
 const { content } = Astro.props;
 const { experienceSection } = content;
+const isEs = content.locale === "es";
+
+const marathons = [
+  {
+    src: "/images/marathons/maraton-2024.webp",
+    width: 960,
+    height: 720,
+    title: isEs
+      ? "XXXVIII Maratón Nacional de Programación (2024)"
+      : "XXXVIII National Programming Marathon (2024)",
+    caption: isEs
+      ? "ICPC · ACIS / REDIS — Ver publicación en LinkedIn ↗"
+      : "ICPC · ACIS / REDIS — View post on LinkedIn ↗",
+    href: "https://www.linkedin.com/feed/update/urn:li:activity:7272823675895091200/",
+  },
+  {
+    src: "/images/marathons/maraton-2023.webp",
+    width: 960,
+    height: 960,
+    title: isEs
+      ? "XXXVII Maratón Nacional de Programación (2023)"
+      : "XXXVII National Programming Marathon (2023)",
+    caption: isEs
+      ? "ICPC · ACIS / REDIS — Ver publicación en LinkedIn ↗"
+      : "ICPC · ACIS / REDIS — View post on LinkedIn ↗",
+    href: "https://www.linkedin.com/feed/update/urn:li:activity:7123497929021042688/",
+  },
+];
 ---
 
 <section id="experience" aria-labelledby="exp-heading" class="rule-t py-16 sm:py-24">
@@ -42,7 +70,7 @@ const { experienceSection } = content;
         ))
       }
 
-      <!-- Education row in the same calm ledger rhythm -->
+      <!-- Education row + real competitive programming marathon photos -->
       <article class="rule-b grid gap-2 py-6 sm:grid-cols-12 sm:gap-6">
         <span class="font-mono-label tabular text-xs sm:col-span-3 sm:pt-1" style="color: var(--muted);">
           {experienceSection.education.period}
@@ -57,6 +85,46 @@ const { experienceSection } = content;
           <p class="mt-1.5 text-sm leading-relaxed" style="color: var(--muted);">
             {experienceSection.education.note}
           </p>
+
+          <!-- Competitive Programming Marathons (linked to LinkedIn posts) -->
+          <div class="mt-6 grid items-start gap-5 sm:grid-cols-2">
+            {marathons.map((m) => (
+              <a
+                href={m.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group block min-w-0"
+              >
+                <figure>
+                  <div
+                    class="overflow-hidden rounded-xl border"
+                    style="border-color: var(--rule);"
+                  >
+                    <img
+                      src={m.src}
+                      alt={m.title}
+                      width={m.width}
+                      height={m.height}
+                      loading="lazy"
+                      decoding="async"
+                      class="block h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <figcaption class="mt-2.5">
+                    <div class="text-sm font-medium" style="color: var(--ink);">
+                      {m.title}
+                    </div>
+                    <div
+                      class="font-mono-label mt-0.5 text-[11px] underline-offset-4 group-hover:underline"
+                      style="color: var(--accent);"
+                    >
+                      {m.caption}
+                    </div>
+                  </figcaption>
+                </figure>
+              </a>
+            ))}
+          </div>
         </div>
       </article>
     </div>
