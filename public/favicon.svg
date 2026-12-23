@@ -1,26 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0E1013"/>
-  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#F5F6F4" stroke-opacity="0.12" stroke-width="1.5"/>
-  <!-- Outer left C -->
+  <rect width="64" height="64" rx="15" fill="#0E1013"/>
+  <rect x="1" y="1" width="62" height="62" rx="14" stroke="#F5F6F4" stroke-opacity="0.14" stroke-width="1.2"/>
+  <!-- Minimalist geometric CCY monogram — no dot -->
+  <!-- C (left) -->
   <path
-    d="M36 18.5C32.4 15.6 27.6 14 22.8 15.4C15.2 17.6 11 24.4 11 32C11 39.6 15.2 46.4 22.8 48.6C27.6 50 32.4 48.4 36 45.5"
+    d="M21.5 23.5C20.1 22.1 18.2 21.3 16 21.3C11.6 21.3 8.5 25.5 8.5 32C8.5 38.5 11.6 42.7 16 42.7C18.2 42.7 20.1 41.9 21.5 40.5"
     stroke="#F5F6F4"
-    stroke-width="6.5"
+    stroke-width="3.6"
     stroke-linecap="round"
+    stroke-linejoin="round"
   />
-  <!-- Knockout gap so the interlocking C reads sharply even at 16px -->
+  <!-- C (center) -->
   <path
-    d="M52 21.8C49.5 19.6 46 18.5 42.3 19.3C36.6 20.5 32.5 25.8 32.5 32C32.5 38.2 36.6 43.5 42.3 44.7C46 45.5 49.5 44.4 52 42.2"
-    stroke="#0E1013"
-    stroke-width="11.5"
+    d="M38.5 23.5C37.1 22.1 35.2 21.3 33 21.3C28.6 21.3 25.5 25.5 25.5 32C25.5 38.5 28.6 42.7 33 42.7C35.2 42.7 37.1 41.9 38.5 40.5"
+    stroke="#F5F6F4"
+    stroke-width="3.6"
     stroke-linecap="round"
+    stroke-linejoin="round"
   />
-  <!-- Interlocking right C -->
+  <!-- Y (right, subtle accent) -->
   <path
-    d="M52 21.8C49.5 19.6 46 18.5 42.3 19.3C36.6 20.5 32.5 25.8 32.5 32C32.5 38.2 36.6 43.5 42.3 44.7C46 45.5 49.5 44.4 52 42.2"
-    stroke="#3B82F6"
-    stroke-width="6.5"
+    d="M42.8 21.5L49.2 31.8M55.6 21.5L49.2 31.8M49.2 31.8V42.5"
+    stroke="#60A5FA"
+    stroke-width="3.6"
     stroke-linecap="round"
+    stroke-linejoin="round"
   />
-  <circle cx="51.5" cy="32" r="3.2" fill="#F5F6F4"/>
 </svg>

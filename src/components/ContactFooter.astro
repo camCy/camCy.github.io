@@ -1,62 +1,183 @@
 ---
-import { PERSON_META, PORTFOLIO, type PortfolioContent } from "../data/portfolio";
+import { PERSON_META, type PortfolioContent } from "../data/portfolio";
 
 interface Props {
   content: PortfolioContent;
 }
 
 const { content } = Astro.props;
-const { footer } = content;
+const isEs = content.locale === "es";
+
+const copy = isEs
+  ? {
+      heading: "Contacto",
+      subtitle:
+        "Disponible para roles Mid-level en Full Stack, Software o Ingeniería de Datos — remoto o híbrido.",
+      copyBtn: "Copiar",
+      copiedBtn: "Copiado",
+      nameLabel: "Nombre",
+      namePlaceholder: "Tu nombre",
+      emailLabel: "Correo",
+      emailPlaceholder: "tu@empresa.com",
+      companyLabel: "Empresa / Rol (opcional)",
+      companyPlaceholder: "Empresa o posición",
+      messageLabel: "Mensaje",
+      messagePlaceholder: "Cuéntame brevemente sobre el equipo, el rol o el proyecto.",
+      submit: "Enviar mensaje",
+      helper: "Abre tu cliente de correo con el mensaje listo para enviar.",
+      copyright: "© 2026 Camilo Castañeda Yepes",
+      subjectPrefix: "Contacto desde portafolio",
+    }
+  : {
+      heading: "Contact",
+      subtitle:
+        "Open to mid-level Full Stack, Software, or Data Engineering roles — remote or hybrid.",
+      copyBtn: "Copy",
+      copiedBtn: "Copied",
+      nameLabel: "Name",
+      namePlaceholder: "Your name",
+      emailLabel: "Email",
+      emailPlaceholder: "you@company.com",
+      companyLabel: "Company / Role (optional)",
+      companyPlaceholder: "Company or position",
+      messageLabel: "Message",
+      messagePlaceholder: "Tell me briefly about the team, role, or project.",
+      submit: "Send message",
+      helper: "Opens your email client with the message ready to send.",
+      copyright: "© 2026 Camilo Castañeda Yepes",
+      subjectPrefix: "Portfolio inquiry",
+    };
 ---
 
 <footer id="contact" class="rule-t py-16 sm:py-24">
   <div class="mx-auto max-w-5xl px-5 sm:px-8">
-    <h2 class="font-display text-4xl font-semibold sm:text-5xl" style="color: var(--ink);">
-      {footer.heading}
-    </h2>
+    <div class="grid gap-12 lg:grid-cols-12">
+      <!-- Left info column -->
+      <div class="lg:col-span-5">
+        <h2 class="font-display text-3xl font-semibold sm:text-4xl" style="color: var(--ink);">
+          {copy.heading}
+        </h2>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed sm:text-[15px]" style="color: var(--ink-2);">
+          {copy.subtitle}
+        </p>
 
-    <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-      <a
-        href={`mailto:${PERSON_META.email}`}
-        class="text-base font-medium underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70 sm:text-lg"
-        style="color: var(--ink);"
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${PERSON_META.email}`}
+            class="font-mono-label text-xs font-medium underline decoration-1 underline-offset-4 transition-opacity hover:opacity-70 sm:text-sm"
+            style="color: var(--ink);"
+          >
+            {PERSON_META.email}
+          </a>
+          <button
+            id="copy-email-btn"
+            type="button"
+            data-email={PERSON_META.email}
+            data-default-label={copy.copyBtn}
+            data-copied-label={copy.copiedBtn}
+            class="pressable font-mono-label cursor-pointer rounded-md border px-2 py-0.5 text-[11px] font-medium"
+            style="border-color: var(--rule-strong); color: var(--muted);"
+          >
+            <span id="copy-email-label">{copy.copyBtn}</span>
+          </button>
+        </div>
+
+        <p class="font-mono-label mt-3 text-xs" style="color: var(--muted);">
+          {PERSON_META.location} · UTC-5
+        </p>
+      </div>
+
+      <!-- Right clean contact form -->
+      <form
+        id="portfolio-contact-form"
+        data-recipient={PERSON_META.email}
+        data-subject-prefix={copy.subjectPrefix}
+        class="space-y-4 lg:col-span-7"
       >
-        {PERSON_META.email}
-      </a>
-      <button
-        id="copy-email-btn"
-        type="button"
-        data-email={PERSON_META.email}
-        data-default-label={footer.copyEmail}
-        data-copied-label={footer.copiedEmail}
-        class="pressable font-mono-label cursor-pointer rounded-full border px-3 py-1 text-xs font-medium"
-        style="border-color: var(--rule-strong); color: var(--ink-2);"
-      >
-        <span id="copy-email-label">{footer.copyEmail}</span>
-      </button>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="cf-name" class="mb-1.5 block text-xs font-medium" style="color: var(--ink-2);">
+              {copy.nameLabel}
+            </label>
+            <input
+              id="cf-name"
+              name="name"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder={copy.namePlaceholder}
+              class="w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors"
+              style="border-color: var(--rule-strong); background-color: var(--surface); color: var(--ink);"
+            />
+          </div>
+
+          <div>
+            <label for="cf-email" class="mb-1.5 block text-xs font-medium" style="color: var(--ink-2);">
+              {copy.emailLabel}
+            </label>
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder={copy.emailPlaceholder}
+              class="w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors"
+              style="border-color: var(--rule-strong); background-color: var(--surface); color: var(--ink);"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="cf-company" class="mb-1.5 block text-xs font-medium" style="color: var(--ink-2);">
+            {copy.companyLabel}
+          </label>
+          <input
+            id="cf-company"
+            name="company"
+            type="text"
+            autocomplete="organization"
+            placeholder={copy.companyPlaceholder}
+            class="w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors"
+            style="border-color: var(--rule-strong); background-color: var(--surface); color: var(--ink);"
+          />
+        </div>
+
+        <div>
+          <label for="cf-message" class="mb-1.5 block text-xs font-medium" style="color: var(--ink-2);">
+            {copy.messageLabel}
+          </label>
+          <textarea
+            id="cf-message"
+            name="message"
+            rows="4"
+            required
+            placeholder={copy.messagePlaceholder}
+            class="w-full resize-y rounded-lg border px-3.5 py-2.5 text-sm outline-none transition-colors"
+            style="border-color: var(--rule-strong); background-color: var(--surface); color: var(--ink);"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <p class="text-xs" style="color: var(--muted);">
+            {copy.helper}
+          </p>
+          <button
+            type="submit"
+            class="pressable cursor-pointer rounded-full px-5 py-2.5 text-sm font-medium"
+            style="background-color: var(--ink); color: var(--bg);"
+          >
+            {copy.submit}
+          </button>
+        </div>
+      </form>
     </div>
 
-    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm" style="color: var(--muted);">
-      <a href={PORTFOLIO.en.cvPdfPath} target="_blank" rel="noopener noreferrer" class="hover:opacity-75">
-        {footer.cvEn}
-      </a>
-      <a href={PORTFOLIO.es.cvPdfPath} target="_blank" rel="noopener noreferrer" class="hover:opacity-75">
-        {footer.cvEs}
-      </a>
-      <a href={PERSON_META.linkedinUrl} target="_blank" rel="noopener noreferrer" class="hover:opacity-75">
-        LinkedIn ↗
-      </a>
-      <a href={PERSON_META.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:opacity-75">
-        GitHub ↗
-      </a>
-      <a href="/llms.txt" class="font-mono-label text-xs hover:opacity-75">
-        llms.txt
-      </a>
+    <div class="rule-t mt-14 pt-6">
+      <p class="text-xs" style="color: var(--muted);">
+        {copy.copyright}
+      </p>
     </div>
-
-    <p class="mt-10 text-xs" style="color: var(--muted);">
-      {footer.meta}
-    </p>
   </div>
 </footer>
 
@@ -64,20 +185,48 @@ const { footer } = content;
   (function () {
     var btn = document.getElementById("copy-email-btn");
     var label = document.getElementById("copy-email-label");
-    if (!btn || !label) return;
-    var timer = null;
-    btn.addEventListener("click", function () {
-      var email = btn.getAttribute("data-email") || "";
-      var copiedText = btn.getAttribute("data-copied-label") || "Copied";
-      var defaultText = btn.getAttribute("data-default-label") || "Copy email";
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).catch(function () {});
-      }
-      label.textContent = copiedText;
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(function () {
-        label.textContent = defaultText;
-      }, 2000);
+    if (btn && label) {
+      var timer = null;
+      btn.addEventListener("click", function () {
+        var email = btn.getAttribute("data-email") || "";
+        var copiedText = btn.getAttribute("data-copied-label") || "Copied";
+        var defaultText = btn.getAttribute("data-default-label") || "Copy";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).catch(function () {});
+        }
+        label.textContent = copiedText;
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          label.textContent = defaultText;
+        }, 2000);
+      });
+    }
+
+    var form = document.getElementById("portfolio-contact-form");
+    if (!form) return;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var recipient = form.getAttribute("data-recipient") || "";
+      var prefix = form.getAttribute("data-subject-prefix") || "Portfolio inquiry";
+      var data = new FormData(form);
+      var name = String(data.get("name") || "").trim();
+      var email = String(data.get("email") || "").trim();
+      var company = String(data.get("company") || "").trim();
+      var message = String(data.get("message") || "").trim();
+
+      var subject = company ? prefix + " — " + name + " (" + company + ")" : prefix + " — " + name;
+      var lines = [message, "", "---", name + " <" + email + ">"];
+      if (company) lines.push(company);
+
+      var mailto =
+        "mailto:" +
+        recipient +
+        "?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(lines.join("\n"));
+
+      window.location.href = mailto;
     });
   })();
 </script>
