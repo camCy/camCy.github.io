@@ -155,7 +155,7 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
       themeToggleLabel: "Toggle light or dark mode",
     },
     hero: {
-      greeting: "Pereira, Colombia · Open to remote",
+      greeting: "Pereira, Colombia",
       name: "Camilo Castañeda Yepes",
       role: "Systems & Telecommunications Engineer — shipping mobile, web, data, and AI software.",
       bio: "App Lead Developer at Prosavis (1,500+ users). Previously built SQL Server ETL pipelines and AWS operations under ISO 27001. Comfortable moving between Flutter, React/TypeScript, Firebase/GCP, Rust, and Python.",
@@ -344,7 +344,7 @@ export const PORTFOLIO: Record<Locale, PortfolioContent> = {
       themeToggleLabel: "Cambiar entre modo claro y oscuro",
     },
     hero: {
-      greeting: "Pereira, Colombia · Remoto / Híbrido",
+      greeting: "Pereira, Colombia",
       name: "Camilo Castañeda Yepes",
       role: "Ingeniero de Sistemas y Telecomunicaciones — construyo software móvil, web, datos e IA.",
       bio: "App Lead Developer en Prosavis (1,500+ usuarios). Antes lideré pipelines ETL en SQL Server y operación AWS bajo ISO 27001. Trabajo cómodo entre Flutter, React/TypeScript, Firebase/GCP, Rust y Python.",

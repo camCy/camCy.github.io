@@ -1,29 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="15" fill="#0E1013"/>
-  <rect x="1" y="1" width="62" height="62" rx="14" stroke="#F5F6F4" stroke-opacity="0.14" stroke-width="1.2"/>
-  <!-- Minimalist geometric CCY monogram — no dot -->
-  <!-- C (left) -->
-  <path
-    d="M21.5 23.5C20.1 22.1 18.2 21.3 16 21.3C11.6 21.3 8.5 25.5 8.5 32C8.5 38.5 11.6 42.7 16 42.7C18.2 42.7 20.1 41.9 21.5 40.5"
-    stroke="#F5F6F4"
-    stroke-width="3.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <!-- C (center) -->
-  <path
-    d="M38.5 23.5C37.1 22.1 35.2 21.3 33 21.3C28.6 21.3 25.5 25.5 25.5 32C25.5 38.5 28.6 42.7 33 42.7C35.2 42.7 37.1 41.9 38.5 40.5"
-    stroke="#F5F6F4"
-    stroke-width="3.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <!-- Y (right, subtle accent) -->
-  <path
-    d="M42.8 21.5L49.2 31.8M55.6 21.5L49.2 31.8M49.2 31.8V42.5"
-    stroke="#60A5FA"
-    stroke-width="3.6"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14171D"/>
+      <stop offset="100%" stop-color="#090A0C"/>
+    </linearGradient>
+    <linearGradient id="slash" x1="39" y1="20" x2="57" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="#F5F6F4" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  <!-- Urban italic calligraphic CCY monogram (skewed slant, crisp tapered cuts, no dot) -->
+  <g transform="translate(0.8, 0) skewX(-13)">
+    <!-- First italic C -->
+    <path
+      d="M27.6 24.4C26 22.1 23.6 21 20.6 21.4C15.5 22.1 12.6 26.8 13.1 33C13.6 38.8 16.9 42.3 21.7 42.1C24.2 42 26.2 40.9 27.6 39"
+      stroke="#F5F6F4"
+      stroke-width="4.4"
+      stroke-linecap="square"
+    />
+    <!-- Second italic C (tighter kerning, urban lockup) -->
+    <path
+      d="M44.6 24.4C43 22.1 40.6 21 37.6 21.4C32.5 22.1 29.6 26.8 30.1 33C30.6 38.8 33.9 42.3 38.7 42.1C41.2 42 43.2 40.9 44.6 39"
+      stroke="#F5F6F4"
+      stroke-width="4.4"
+      stroke-linecap="square"
+    />
+    <!-- Expressive slanted Y with sweeping urban tail -->
+    <path
+      d="M49.2 21.2L53.8 32.2L60.2 21.2"
+      stroke="url(#slash)"
+      stroke-width="4.3"
+      stroke-linecap="square"
+      stroke-linejoin="miter"
+    />
+    <path
+      d="M53.8 32.2L51.6 43.8"
+      stroke="url(#slash)"
+      stroke-width="4.3"
+      stroke-linecap="square"
+    />
+  </g>
 </svg>

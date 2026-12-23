@@ -7,7 +7,7 @@ export const GET: APIRoute = () => {
   const body = `# ${PERSON_META.name} — Full Dossier
 
 - Role: Systems & Telecommunications Engineer (Mid-level)
-- Location: ${PERSON_META.location} (Open to Remote & Hybrid)
+- Location: ${PERSON_META.location}
 - Email: ${PERSON_META.email}
 - Phone: ${PERSON_META.phone}
 - Languages: ${en.experienceSection.languages}
